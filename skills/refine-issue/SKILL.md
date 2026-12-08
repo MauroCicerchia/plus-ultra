@@ -16,7 +16,7 @@ GitHub write.
    built, and ask about those with a recommendation for each. Do not ask what the repository or the
    brief already answers, or about reversible implementation details.
 2. **Acceptance criteria.** Write criteria a reviewer can check against a diff: observable
-   behaviour, not implementation steps. They are the contract implementation and review work from.
+   behaviour, not implementation steps. Implementation and review work from them.
 3. **Design checkpoint.** Decide whether the Story involves significant visual or interaction
    decisions. If there is no significant UI, say so, move on, and read no design context at all.
    If there is, read root `DESIGN.md` when it exists — it is the approved product-level visual
@@ -32,7 +32,7 @@ GitHub write.
    Only then edit `DESIGN.md` — minimally, keeping every unaffected part verbatim — and still record
    the feature's approved reference in the Issue.
 4. **Whether a spec is warranted.** Note in the Issue when complexity or risk justifies a separate
-   technical contract. `plus-ultra:implement-issue` decides and writes it.
+   technical contract. Do not create one here; `plus-ultra:implement-issue` decides and writes it.
 
 ## Proposal
 
@@ -63,7 +63,7 @@ Propose a supported title, labels, milestone, or parent. Use this body:
 ```
 
 Keep anything uncertain as an open question; never invent a requirement. Keep an Epic's
-`## Intent` section unless the proposal changes it.
+`## Intent` unless the proposal changes it.
 
 ## Verification
 

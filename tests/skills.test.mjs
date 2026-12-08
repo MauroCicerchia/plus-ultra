@@ -940,7 +940,11 @@ test("each Epic records a code-readable Intent that the roadmap approval covers"
   assert.ok(roadmap.includes("`Delegated` when `docs/charter.md` exists and `Manual` otherwise"));
   assert.ok(roadmap.includes("Show the complete tree with each Epic's Intent **and** the full mutation list"));
   const refine = read("skills/refine-issue/SKILL.md").replace(/\s+/g, " ");
-  assert.ok(refine.includes("Keep an Epic's `## Intent` section unless the proposal changes it."));
+  assert.ok(refine.includes("Keep an Epic's `## Intent` unless the proposal changes it."));
+  assert.ok(roadmap.includes("Create each Epic with its approved Intent in its body."));
+  assert.ok(flat.includes("An Epic's body ends with its Intent, and nothing follows it"));
+  assert.ok(flat.includes("where `<id>` is the `id` of a `<section>` in the journey"));
+  assert.ok(flat.includes("With no charter, this Intent alone bounds those decisions."));
 });
 
 test("GitHub workflows gate writes behind explicit confirmation", () => {

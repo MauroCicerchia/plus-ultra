@@ -7,9 +7,9 @@ per item and no other prose. A subsection with no items stays empty. A section e
 
 ## Intent
 
-An Epic's body ends with its Intent: what the Epic is for, what it refuses, which screens its
-Stories may change without asking, and how much is delegated. `plus-ultra:roadmap` proposes it with
-the Issue tree, and one human approval covers both.
+An Epic's body ends with its Intent, and nothing follows it: what the Epic is for, what it
+refuses, which screens its Stories may change without asking, and how much is delegated.
+`plus-ultra:roadmap` proposes it with the Issue tree, and one human approval covers both.
 
 ```markdown
 ## Intent
@@ -30,12 +30,13 @@ the Issue tree, and one human approval covers both.
 - **Purpose** — what the Epic is for.
 - **Non-goals** — work the Epic refuses. Do not restate the brief's or the charter's non-goals.
 - **Screens** — the journey sections the Epic's Stories may change without asking, one
-  `designs/journey.html#<id>` per bullet. An empty `Screens` means no screen may change without
+  `designs/journey.html#<id>` per bullet, where `<id>` is the `id` of a `<section>` in the journey
+  that exists or is approved with the tree. An empty `Screens` means no screen may change without
   asking.
 - **Delegation** — `Delegated` or `Manual`:
   - `Delegated`: whoever directs the work may decide within the charter and this Intent without
     asking, and still brings everything `Always ask` lists to the human. Integration stays with the
-    human.
+    human. With no charter, this Intent alone bounds those decisions.
   - `Manual`: the human confirms each decision, as every workflow asks by default.
 
 `Purpose` and `Delegation` hold exactly one bullet. The default delegation is `Delegated` when
