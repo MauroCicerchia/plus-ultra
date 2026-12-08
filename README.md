@@ -97,7 +97,11 @@ direction, but only as an explicit decision you approve — never as a side effe
 feature. Before anything is initialized, you see a short Technical Direction — whether the canonical
 template fits, the major stack and deployment choices, and what is deliberately left out — and
 approve it. Then the repository is initialized, the approved direction is recorded in its
-`AGENTS.md`, and `plus-ultra:roadmap` breaks the direction into Epics and Stories.
+`AGENTS.md`, and `plus-ultra:roadmap` breaks the direction into Epics and Stories. Each Epic ends
+with a short Intent you approve with the tree: its purpose, its non-goals, the screens its Stories
+may change without asking, and whether its work is `Delegated` — whoever directs it decides within
+the charter and the Intent, and still brings you what the charter says to always ask — or `Manual`.
+Merging stays with you either way.
 
 ### An existing repository
 
