@@ -7,11 +7,12 @@ description: Use when starting a new product from an incomplete idea — runs pr
 
 ## 1. Product discovery
 
-A greenfield project without `docs/product.md` is product work before it is engineering work.
-Invoke `plus-ultra:product` for initial discovery and wait for explicit human approval of the brief.
+Without `docs/product.md`, product work comes before engineering. Invoke `plus-ultra:product` for
+initial discovery and wait for explicit human approval of the brief, then for a decision on the
+charter it proposes.
 
-Do not choose a stack, create files, or run an init command before that approval. If
-`docs/product.md` already exists, read it as approved context and continue.
+Do not choose a stack, create files, or run an init command before then. If `docs/product.md`
+already exists, read it and any `docs/charter.md` as approved context and continue.
 
 ## 2. Design discovery, only for a product with a real interface
 
@@ -71,4 +72,4 @@ Do not look for a bootstrap exception; there is none.
 Report the local repository path, whether the template was used, adapted, or skipped and why, the
 approved direction and any deviation initialization required, and the exact commands the human
 runs to create the remote and push the first branch. Once the remote exists, point them at
-`plus-ultra:roadmap` for the first Epics and Stories.
+`plus-ultra:roadmap`.

@@ -853,6 +853,49 @@ test("product owns the brief and every other skill only reads it", () => {
   }
 });
 
+test("product owns a code-readable charter that every skill reading the brief also reads", () => {
+  const product = read("skills/product/SKILL.md");
+  const flat = product.replace(/\s+/g, " ");
+  assert.match(product, /Only this skill writes `docs\/product\.md` or `docs\/charter\.md`/);
+  assert.ok(flat.includes("After the brief is approved at initial discovery, propose a complete charter"));
+  assert.ok(flat.includes("write it only after explicit human approval. A declined charter writes nothing."));
+  // An answered question becomes one rule with its source, and nothing else moves.
+  assert.ok(flat.includes("each `- <rule> (from <link to the decision>)`"));
+  assert.ok(flat.includes("propose the answer as one `Rules` bullet citing where it was decided, and change no other line"));
+  assert.ok(flat.includes("one `- ` bullet per item, no other prose. A section with no items stays empty."));
+  assert.ok(flat.includes("where the link is a URL or an Issue or pull request reference such as `#12`"));
+  // A rule never silently overwrites another; contradictions go back to the human.
+  assert.ok(flat.includes("An answer that contradicts an existing item is a contradiction"));
+
+  // Fixed sections in a fixed order, so code can find them.
+  const template = read("skills/product/assets/charter.md");
+  assert.deepEqual(
+    template.match(/^#{1,2} .+$/gm),
+    ["# Charter", "## Principles and taste", "## Non-goals", "## Quality bar", "## Always ask", "## Rules"]
+  );
+
+  for (const skill of SKILLS.filter((name) => name !== "product")) {
+    assert.doesNotMatch(
+      read(`skills/${skill}/SKILL.md`),
+      /(?:write|create|update|edit)s? `docs\/charter\.md`/i,
+      `skills/${skill}/SKILL.md must not write the charter`
+    );
+  }
+  for (const skill of ["new-project", "roadmap", "refine-issue", "implement-issue"]) {
+    assert.match(read(`skills/${skill}/SKILL.md`), /`docs\/charter\.md`/, `${skill} must read the charter`);
+  }
+  assert.match(
+    read("skills/new-project/SKILL.md").replace(/\s+/g, " "),
+    /approval of the brief, then for a decision on the charter it proposes/
+  );
+  assert.match(read("skills/conventions/SKILL.md"), /^\| Charter, when approved \| `docs\/charter\.md` \| yes \|$/m);
+
+  // The charter helps any orchestrator; no product-specific names leak into portable skills.
+  for (const skill of SKILLS) {
+    assert.doesNotMatch(read(`skills/${skill}/SKILL.md`), /One For All|Autopilot|Conductor/);
+  }
+});
+
 test("GitHub workflows gate writes behind explicit confirmation", () => {
   const roadmap = read("skills/roadmap/SKILL.md");
   assert.match(roadmap, /\*\*explicit confirmation\*\*/);

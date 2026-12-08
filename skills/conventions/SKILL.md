@@ -29,6 +29,7 @@ it, a pull request based on another pull request's branch is still a valid stack
 | Artifact | Location | Committed |
 | --- | --- | --- |
 | Product brief | `docs/product.md` | yes |
+| Charter, when approved | `docs/charter.md` | yes |
 | Project design brief, for a product with a UI | `DESIGN.md` at the root | yes |
 | UI journey, for a product with a UI | `designs/journey.html` | yes |
 | Work items | GitHub Issues | n/a |
