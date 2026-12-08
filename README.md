@@ -17,7 +17,7 @@ Idea → new-project → product → roadmap → refine-issue → implement-issu
 | Capability | What it does |
 | --- | --- |
 | `plus-ultra:new-project` | Runs discovery, records the approved brief and design brief, and initializes a repository — from the canonical template when the product is compatible with it |
-| `plus-ultra:product` | Owns `docs/product.md` — the approved statement of what is being built |
+| `plus-ultra:product` | Owns `docs/product.md`, the approved statement of what is being built, and `docs/charter.md`, how work on it is judged |
 | `plus-ultra:roadmap` | Turns product direction into GitHub Epics and Stories |
 | `plus-ultra:refine-issue` | Makes one Issue ready to implement: ambiguity, acceptance criteria, UI direction |
 | `plus-ultra:implement-issue` | Takes that Issue to a tested pull request, then stops |
@@ -85,7 +85,10 @@ message below it.
 Use plus-ultra:new-project to start a project for [describe the idea].
 ```
 
-Discovery runs first. Nothing is written until you approve `docs/product.md`. If the product has a
+Discovery runs first. Nothing is written until you approve `docs/product.md`. A short charter
+follows at `docs/charter.md`: principles, non-goals, the quality bar a Story must meet, and the
+decisions that always come back to you. Whoever directs the work, you or an orchestrator, applies
+it; decline it and nothing is written. If the product has a
 real user interface, a short design conversation follows and produces an approved root `DESIGN.md`
 in the [Google Labs `DESIGN.md` format](https://github.com/google-labs-code/design.md): durable
 visual direction that later refinement and implementation build against, readable by any agent that
@@ -106,8 +109,8 @@ Use plus-ultra:refine-issue for Issue #123.
 Use plus-ultra:implement-issue for Issue #123.
 ```
 
-`docs/product.md` is optional. A repository without one works normally and never gains one
-implicitly.
+`docs/product.md` and `docs/charter.md` are optional. A repository without them works normally and
+never gains them implicitly.
 
 ## How implementation decides
 

@@ -10,6 +10,9 @@ decision helpers live in `hooks/_lib.mjs`.
 
 Seven skills ship: five user-facing capabilities (`new-project`, `product`, `roadmap`,
 `refine-issue`, `implement-issue`) and two they share (`conventions`, `integration-boundary`).
+`product` alone writes the brief, `docs/product.md`, and the optional charter, `docs/charter.md`,
+from the templates in `skills/product/assets/`; the charter keeps a fixed section order and one
+bullet per item so code can read it, and every skill that reads the brief reads the charter too.
 Feature designs are self-contained HTML files; `skills/refine-issue/references/feature-design.md`
 owns how they are built, validated, and handed off, and `implement-issue` reads them directly. The
 MVP's UI journey, `designs/journey.html`, is proposed by `roadmap` per

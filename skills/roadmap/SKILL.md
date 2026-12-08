@@ -8,9 +8,9 @@ description: Use when turning a product brief or a rough plan into GitHub Epics 
 Turn product direction into GitHub Issues that can actually be picked up. GitHub Issues are the
 source of truth for work; do not introduce Projects or a tracker MCP.
 
-Read `docs/product.md` when it exists and bound the roadmap by its MVP hypothesis, core journeys,
-and non-goals. If the proposed roadmap contradicts the brief, say so and ask before planning around
-it.
+Read `docs/product.md` and `docs/charter.md` when they exist, and bound the roadmap by the brief's
+MVP hypothesis, core journeys, and non-goals, and by the charter. If the proposed roadmap
+contradicts either, say so and ask before planning around it.
 
 ## Scope of a first roadmap
 

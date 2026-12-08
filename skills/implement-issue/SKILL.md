@@ -14,8 +14,8 @@ The implementation unit is a Story. If the Issue carries `type:epic`, stop: an E
 not a unit of work. Route it to `plus-ultra:refine-issue` or `plus-ultra:roadmap` for decomposition.
 A `type:story` Issue, or an untyped Issue in an existing repository, proceeds normally.
 
-Read it with `gh issue view <number>`, its parent, `docs/product.md` when present, and only the
-repository areas it touches. Stack on an open design PR per
+Read it with `gh issue view <number>`, its parent, `docs/product.md` and `docs/charter.md` when
+present, and only the repository areas it touches. Stack on an open design PR per
 [`stacking.md`](./references/stacking.md).
 
 ## 2. Resolve ambiguity deliberately
@@ -30,8 +30,8 @@ else externally observable.
 
 **Assume and proceed** only for low-impact, reversible implementation details. State them in the PR.
 
-Ask once, batched, with recommendations. If a decision conflicts with `docs/product.md`, say so and
-ask; never edit the brief.
+Ask once, batched, with recommendations. If a decision conflicts with the brief or charter, say so
+and ask; never edit either.
 
 ## 3. Choose depth
 
@@ -42,7 +42,7 @@ ask; never edit the brief.
 | **High-risk** | Auth boundary, destructive data, material failure semantics, critical infrastructure |
 
 Unresolved uncertainty raises depth; it never lowers it. [`depth.md`](./references/depth.md) holds
-each depth's controls and path, where a design reference lives, and when a spec is worth it.
+each depth's controls, where a design reference lives, and when a spec is worth it.
 
 ## 4. Design checkpoint
 
@@ -59,7 +59,7 @@ material ambiguity, or recreate an unavailable durable reference.
 ## 5. Plan and implement
 
 Work on a feature branch. Keep plans in `.context/`, which is local and never committed. Use TDD
-where supported and follow repository conventions.
+where supported; follow repository conventions.
 
 When the change materially involves business rules, architecture, persistence, external
 integrations, or side-effect isolation, read the engineering principles in `plus-ultra:conventions`.
@@ -79,7 +79,7 @@ the Issue, optional spec, and exact head. **Mandatory** for high-risk work. For 
 use it **when warranted** — non-obvious logic, wide blast radius, or low confidence. Small work
 skips it by default. Without another agent, make the same read-only pass.
 
-Fix substantiated blockers, then require a final review pass over the resulting exact head. Report,
+Fix substantiated blockers, then require a final review pass over the new exact head. Report,
 but do not silently act on, findings you judge incorrect.
 
 ## 8. Pull request, then stop

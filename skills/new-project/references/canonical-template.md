@@ -26,7 +26,7 @@ piece when it is isolated.
 ## Instantiate into the product root that already exists
 
 The root is not empty by the time you get here: `docs/product.md` is in it, and `DESIGN.md` too when
-the product has an interface. Cloning over that root fails, and cloning elsewhere strands the
+the product has an interface, and `docs/charter.md` when the human approved one. Cloning over that root fails, and cloning elsewhere strands the
 approved context outside the generated project. Stage the template under the transient `.context/`
 directory instead, then materialize its working-tree files into the root. Run this only after the
 human approves the Technical Direction. From the project root:
@@ -41,7 +41,8 @@ git init -b main
 
 The tarball holds the template's tracked files and none of its commits, so `git init -b main` starts
 a genuinely fresh history on a deterministic default branch. Extraction leaves `docs/product.md` and
-`DESIGN.md` alone: the template ships neither, so nothing collides.
+`DESIGN.md` alone: the template ships neither, so nothing collides. The same holds for
+`docs/charter.md`.
 
 Do not use `gh repo create --template`; it publishes a remote repository, which
 `plus-ultra:integration-boundary` reserves for a human. Do not clone and then delete a `.git`

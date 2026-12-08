@@ -1,14 +1,15 @@
 ---
 name: product
-description: Use when establishing a product brief from an idea, or when product direction changes and the approved brief needs a focused update.
+description: Use when establishing a product brief and charter from an idea, or when product direction changes and the approved brief or charter needs a focused update.
 ---
 
 # Product direction
 
-Own the current, human-approved product state at `docs/product.md`. It is a short, durable statement
-of what is being built and why — not an interview transcript, decision journal, roadmap, or plan.
+Own the current, human-approved product state: the brief at `docs/product.md` and, when the human
+wants one, the charter at `docs/charter.md`. The brief is a short, durable statement of what is
+being built and why — not an interview transcript, decision journal, roadmap, or plan.
 
-Only this skill writes `docs/product.md`. Every other capability reads it.
+Only this skill writes `docs/product.md` or `docs/charter.md`. Every other capability reads them.
 
 ## Initial discovery
 
@@ -39,11 +40,31 @@ Show only the affected decisions for approval; preserve the rest verbatim in mea
 approval, rewrite the brief as its current state — replace it, never append a history or changelog
 to it. Keep the canonical section order.
 
-## Reading the brief elsewhere
+## Charter
 
-Other capabilities read the brief as context and leave it alone. A repository without a brief is
-fine: continue normally and never create one implicitly.
+The charter tells whoever directs the work, a person or an orchestrator, how to judge it and what
+never to decide alone. After the brief is approved at initial discovery, propose a complete charter
+from [`assets/charter.md`](./assets/charter.md) and write it only after explicit human approval. A
+declined charter writes nothing.
 
-When work would contradict the brief — both cannot stay true — say so plainly and ask the user
-which one is right. If they choose the new direction, return here for a focused update. There is no
-protocol to follow beyond raising it: notice, name it, ask.
+Keep it readable by code: the template's sections in order, one `- ` bullet per item, no other
+prose.
+
+- **Principles and taste** — how to choose between acceptable options.
+- **Non-goals** — work to refuse; do not restate the brief's non-goals.
+- **Quality bar** — the gates and evidence a Story needs before it is ready for review.
+- **Always ask** — decisions that always come to the human, whatever else the charter says.
+- **Rules** — answered questions, each `- <rule> (from <link to the decision>)`.
+
+A focused update works as for the brief. When the human answers a question the charter did not
+settle, propose the answer as one `Rules` bullet citing where it was decided, and change no other
+line, except an older rule it replaces.
+
+## Reading the brief and charter elsewhere
+
+Other capabilities read both as context and leave them alone. A repository without them is fine:
+continue normally and never create either implicitly. Bring what `Always ask` lists to the human.
+
+When work would contradict the brief or the charter — both cannot stay true — say so plainly and
+ask the user which one is right. If they choose the new direction, return here for a focused
+update. There is no protocol to follow beyond raising it: notice, name it, ask.

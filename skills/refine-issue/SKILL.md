@@ -6,8 +6,9 @@ description: Use when a GitHub Issue needs to become ready to implement — reso
 # Refine an Issue
 
 Accept one positive Issue number. Read the Issue, labels, parent, touched areas, and `docs/product.md`
-when present. If it conflicts with the brief, say so and ask. Follow `plus-ultra:conventions` for
-the required `gh` version and check write permission before any GitHub write.
+and `docs/charter.md` when present. If it conflicts with either, say so and ask.
+Follow `plus-ultra:conventions` for the required `gh` version and check write permission before any
+GitHub write.
 
 ## What refinement decides
 
