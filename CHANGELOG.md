@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.2.0...v2.3.0) (2026-12-08)
+
+
+### Features
+
+* **product:** write a charter the orchestrator applies, next to the brief ([#121](https://github.com/MauroCicerchia/plus-ultra/issues/121)) ([b6b1335](https://github.com/MauroCicerchia/plus-ultra/commit/b6b1335bce886e1c44cf859fe654a85a0f93cd50))
+* **refine-issue:** record each refinement decision with the source that settles it ([#124](https://github.com/MauroCicerchia/plus-ultra/issues/124)) ([cccf194](https://github.com/MauroCicerchia/plus-ultra/commit/cccf1945056f73b8c3fbd34bffeef4f0e8aa1edf))
+* **roadmap:** record each Epic's intent, limits and delegation ([#123](https://github.com/MauroCicerchia/plus-ultra/issues/123)) ([364b910](https://github.com/MauroCicerchia/plus-ultra/commit/364b910857b37bc36542585fc3026a6dbdd9ac77))
+
 ## [2.2.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.1.0...v2.2.0) (2026-11-28)
 
 
