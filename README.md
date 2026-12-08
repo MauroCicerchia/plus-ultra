@@ -113,6 +113,10 @@ Use plus-ultra:refine-issue for Issue #123.
 Use plus-ultra:implement-issue for Issue #123.
 ```
 
+A refined Issue lists its decisions, each with the source that settles it — the brief, the charter,
+the Epic's Intent, `DESIGN.md`, the journey, or you — and marks `Needs you` on any that nothing
+settles, so whoever directs the work can tell what it may decide alone and what to bring you.
+
 `docs/product.md` and `docs/charter.md` are optional. A repository without them works normally and
 never gains them implicitly.
 

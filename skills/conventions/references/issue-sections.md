@@ -1,8 +1,8 @@
 # Sections code reads in Issue bodies
 
 Some Issue sections are read by whoever directs the work, a person or a program, so their shape is
-fixed. Each has one `##` heading and fixed `###` subsections in a fixed order, with one `- ` bullet
-per item and no other prose. A subsection with no items stays empty. A section ends at the next
+fixed. Each has one `##` heading, then its fixed `###` subsections in a fixed order if it has any,
+with one `- ` bullet per item and no other prose. A subsection with no items stays empty. A section ends at the next
 `##` heading or at the end of the body.
 
 ## Intent
@@ -44,3 +44,34 @@ refuses, which screens its Stories may change without asking, and how much is de
 
 The Intent records a delegation; it never authorizes integration. `plus-ultra:integration-boundary`
 applies whatever the delegation says.
+
+## Decisions
+
+A refined Issue records each material product or design decision its refinement settled, with the
+source that settles it. `plus-ultra:refine-issue` writes it with the approved body, before
+`## Risks and open questions`, and before an Epic's Intent.
+
+```markdown
+## Decisions
+- Charter: <decision>
+- Needs you: <question>; recommended: <answer>
+```
+
+Each bullet is `- <Source>: <decision>`: one decision and exactly one source, from this fixed set.
+
+- `Brief` — `docs/product.md`.
+- `Charter` — `docs/charter.md`.
+- `Intent` — the parent Epic's `## Intent`.
+- `DESIGN.md` — the root design brief.
+- `Journey` — `designs/journey.html`.
+- `Human` — the human's answer during refinement.
+- `Needs you` — nothing above settles it. Refinement asks it with a recommendation, as it asks any
+  open decision; once the human answers, it becomes `Human`. An Issue written with a `Needs you`
+  bullet is refined but blocked on it.
+
+Name the source that settles the decision; when several do, name the first in this list. A source
+the repository lacks settles nothing. Repository facts and reversible implementation details are not
+decisions. With none, the section stays empty. Re-refinement keeps earlier bullets unless the
+proposal changes them.
+
+A recorded decision never authorizes integration, whatever its source.
