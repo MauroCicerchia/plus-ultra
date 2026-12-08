@@ -5,8 +5,6 @@ description: Use when committing, writing a commit message, deciding where a wor
 
 # Repository conventions
 
-The small set of conventions every other Plus Ultra capability assumes.
-
 ## GitHub CLI
 
 Plus Ultra requires **GitHub CLI 2.94.0 or newer**, which introduced native Issue hierarchy
@@ -34,6 +32,7 @@ it, a pull request based on another pull request's branch is still a valid stack
 | UI journey, for a product with a UI | `designs/journey.html` | yes |
 | Work items | GitHub Issues | n/a |
 | Epic intent | `## Intent` in the Epic's body, per [`issue-sections.md`](./references/issue-sections.md) | n/a |
+| Refinement decisions | `## Decisions` in a refined Issue's body, per [`issue-sections.md`](./references/issue-sections.md) | n/a |
 | Optional technical spec | `specs/NNN-slug.md` | yes |
 | Optional design reference | Issue comment, `designs/`, or a link | as convenient |
 | Plans, notes, scratch work | `.context/` | **no** |
@@ -43,8 +42,8 @@ The design brief follows the [Google Labs `DESIGN.md`
 convention](https://github.com/google-labs-code/design.md): Plus Ultra owns when it is created and
 how it changes, that external format owns its structure.
 
-Ensure `.gitignore` contains `/.context/` before writing anything there. A plan is transient: it
-belongs in `.context/`, not in the repository's documentation.
+Ensure `.gitignore` contains `/.context/` before writing anything there. A plan belongs there, not in
+the repository's documentation.
 
 Specs are optional. Number them with a zero-padded three-digit prefix, never reuse a number, and
 take the next number from the highest existing one. There is no draft/approved/superseded

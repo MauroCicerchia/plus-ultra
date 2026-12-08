@@ -947,6 +947,62 @@ test("each Epic records a code-readable Intent that the roadmap approval covers"
   assert.ok(flat.includes("With no charter, this Intent alone bounds those decisions."));
 });
 
+test("a refined Issue records each decision with the source that settles it", () => {
+  const reference = read("skills/conventions/references/issue-sections.md");
+  const flat = reference.replace(/\s+/g, " ");
+
+  // One heading and one `- <Source>: <decision>` bullet per decision, so code can read the source.
+  const blocks = [...reference.matchAll(/```markdown\n([\s\S]*?)```/g)].map((match) => match[1]);
+  const block = blocks.find((body) => body.startsWith("## Decisions\n"));
+  assert.ok(block, "the reference must show the Decisions format as one markdown block");
+  assert.deepEqual(block.match(/^#{2,3} .+$/gm), ["## Decisions"]);
+  for (const line of block.trim().split("\n").slice(1)) {
+    assert.match(line, /^- (?:Brief|Charter|Intent|DESIGN\.md|Journey|Human|Needs you): \S/);
+  }
+  assert.ok(flat.includes("Each bullet is `- <Source>: <decision>`"));
+  assert.ok(flat.includes("The source is the text before the first `: `; the decision may contain colons."));
+  assert.ok(flat.includes("A `Needs you` bullet's decision reads `<question>; recommended: <answer>`."));
+  assert.match(block, /^- Needs you: <question>; recommended: <answer>$/m);
+  assert.ok(flat.includes("A decision the human answered is `Human`, even where a document said otherwise"));
+
+  // A fixed set of sources, each with one meaning; what nothing settles goes to the human.
+  for (const source of [
+    "`Brief` — `docs/product.md`",
+    "`Charter` — `docs/charter.md`",
+    "`Intent` — the parent Epic's `## Intent`",
+    "`DESIGN.md` — the root design brief",
+    "`Journey` — `designs/journey.html`",
+    "`Human` — ",
+    "`Needs you` — ",
+  ]) {
+    assert.ok(flat.includes(source), `the reference must define ${source}`);
+  }
+  assert.ok(flat.includes("once the human answers, it becomes `Human`"));
+  assert.ok(flat.includes("An Issue written with a `Needs you` bullet is refined but blocked"));
+  assert.ok(flat.includes("A source the repository lacks settles nothing."));
+  assert.ok(
+    flat.includes("before `## Risks and open questions`, and before an Epic's Intent, which still ends the body.")
+  );
+  assert.ok(flat.includes("Re-refinement keeps earlier bullets unless the proposal changes them."));
+  assert.match(flat, /A recorded decision never authorizes integration/);
+  assert.doesNotMatch(reference, /One For All|Autopilot|Conductor/);
+
+  // conventions points to it; refine-issue proposes it and leaves the format to the reference.
+  assert.match(
+    read("skills/conventions/SKILL.md"),
+    /^\| Refinement decisions \| `## Decisions` in a refined Issue's body, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
+  );
+  const refineRaw = read("skills/refine-issue/SKILL.md");
+  const refine = refineRaw.replace(/\s+/g, " ");
+  const template = refineRaw.match(/```markdown\n([\s\S]*?)```/)[1];
+  assert.deepEqual(
+    template.match(/^## .+$/gm).slice(-3),
+    ["## Design", "## Decisions", "## Risks and open questions"]
+  );
+  assert.ok(refine.includes("(../conventions/references/issue-sections.md)"));
+  assert.match(refine, /`Needs you`/);
+});
+
 test("GitHub workflows gate writes behind explicit confirmation", () => {
   const roadmap = read("skills/roadmap/SKILL.md");
   assert.match(roadmap, /\*\*explicit confirmation\*\*/);

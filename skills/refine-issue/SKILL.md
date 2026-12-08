@@ -12,11 +12,13 @@ GitHub write.
 
 ## What refinement decides
 
-1. **Product ambiguity.** Identify decisions the Issue leaves open that would change what gets
-   built, and ask about those with a recommendation for each. Do not ask what the repository or the
-   brief already answers, or about reversible implementation details.
+1. **Product ambiguity.** Settle each open decision that would change what gets built, and record
+   its source in `## Decisions` per
+   [`issue-sections.md`](../conventions/references/issue-sections.md). Ask about each one nothing
+   settles, `Needs you`, with a recommendation. Do not ask what the repository already answers, or
+   about reversible implementation details.
 2. **Acceptance criteria.** Write criteria a reviewer can check against a diff: observable
-   behaviour, not implementation steps. Implementation and review work from them.
+   behaviour, not implementation steps.
 3. **Design checkpoint.** Decide whether the Story involves significant visual or interaction
    decisions. If there is no significant UI, say so, move on, and read no design context at all.
    If there is, read root `DESIGN.md` when it exists — it is the approved product-level visual
@@ -36,9 +38,9 @@ GitHub write.
 
 ## Proposal
 
-Classify the Issue as a Story or an Epic from its scope. An Epic may be refined — its context, goal,
-and boundaries are worth sharpening — but it is never ready to implement: finish by proposing the
-Stories it decomposes into and hand those to `plus-ultra:roadmap`. Only a Story, or an untyped Issue
+Classify the Issue as a Story or an Epic from its scope. An Epic may be refined, but
+it is never ready to implement: finish by proposing the Stories it decomposes into and hand those
+to `plus-ultra:roadmap`. Only a Story, or an untyped Issue
 in an existing repository, may be marked ready for `plus-ultra:implement-issue`.
 
 Propose a supported title, labels, milestone, or parent. Use this body:
@@ -59,6 +61,8 @@ Propose a supported title, labels, milestone, or parent. Use this body:
 ## Design
 [Approved direction and its reference, or "No significant UI".]
 
+## Decisions
+
 ## Risks and open questions
 ```
 
@@ -72,7 +76,7 @@ lint, and build. Validate owned artifacts and handoffs per [verification.md](./r
 
 Do not edit the Issue, add labels, set a milestone, or create a parent-child link until the user
 gives **explicit confirmation** of the displayed proposal. On confirmation, make exactly those
-edits and report the Issue URL. GitHub's edit history preserves the intake.
+edits and report the Issue URL.
 
 Finish with one readiness statement: **refined and approved** once material product and design
 decisions are settled; **ready for implementation** once its dependencies and any approved design

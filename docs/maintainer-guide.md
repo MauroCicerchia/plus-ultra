@@ -14,8 +14,9 @@ Seven skills ship: five user-facing capabilities (`new-project`, `product`, `roa
 from the templates in `skills/product/assets/`; the charter keeps a fixed section order and one
 bullet per item so code can read it, and every skill that reads the brief reads the charter too.
 Issue sections that code reads, such as the `## Intent` that `roadmap` writes at the end of each
-Epic, are specified once in `skills/conventions/references/issue-sections.md`; `refine-issue` keeps
-an Epic's Intent when it rewrites the body. The Intent records a delegation and never authorizes
+Epic and the `## Decisions` in which `refine-issue` names the source settling each decision, are
+specified once in `skills/conventions/references/issue-sections.md`; `refine-issue` keeps an Epic's
+Intent when it rewrites the body. Neither the Intent nor a recorded decision authorizes
 integration.
 Feature designs are self-contained HTML files; `skills/refine-issue/references/feature-design.md`
 owns how they are built, validated, and handed off, and `implement-issue` reads them directly. The
