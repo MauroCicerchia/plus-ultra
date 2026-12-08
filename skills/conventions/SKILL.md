@@ -43,7 +43,7 @@ convention](https://github.com/google-labs-code/design.md): Plus Ultra owns when
 how it changes, that external format owns its structure.
 
 Ensure `.gitignore` contains `/.context/` before writing anything there. A plan belongs there, not in
-`docs/`.
+the repository's documentation.
 
 Specs are optional. Number them with a zero-padded three-digit prefix, never reuse a number, and
 take the next number from the highest existing one. There is no draft/approved/superseded

@@ -960,6 +960,10 @@ test("a refined Issue records each decision with the source that settles it", ()
     assert.match(line, /^- (?:Brief|Charter|Intent|DESIGN\.md|Journey|Human|Needs you): \S/);
   }
   assert.ok(flat.includes("Each bullet is `- <Source>: <decision>`"));
+  assert.ok(flat.includes("The source is the text before the first `: `; the decision may contain colons."));
+  assert.ok(flat.includes("A `Needs you` bullet's decision reads `<question>; recommended: <answer>`."));
+  assert.match(block, /^- Needs you: <question>; recommended: <answer>$/m);
+  assert.ok(flat.includes("A decision the human answered is `Human`, even where a document said otherwise"));
 
   // A fixed set of sources, each with one meaning; what nothing settles goes to the human.
   for (const source of [
@@ -976,7 +980,9 @@ test("a refined Issue records each decision with the source that settles it", ()
   assert.ok(flat.includes("once the human answers, it becomes `Human`"));
   assert.ok(flat.includes("An Issue written with a `Needs you` bullet is refined but blocked"));
   assert.ok(flat.includes("A source the repository lacks settles nothing."));
-  assert.ok(flat.includes("before `## Risks and open questions`, and before an Epic's Intent"));
+  assert.ok(
+    flat.includes("before `## Risks and open questions`, and before an Epic's Intent, which still ends the body.")
+  );
   assert.ok(flat.includes("Re-refinement keeps earlier bullets unless the proposal changes them."));
   assert.match(flat, /A recorded decision never authorizes integration/);
   assert.doesNotMatch(reference, /One For All|Autopilot|Conductor/);

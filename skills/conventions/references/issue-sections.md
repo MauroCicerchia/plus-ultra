@@ -2,8 +2,8 @@
 
 Some Issue sections are read by whoever directs the work, a person or a program, so their shape is
 fixed. Each has one `##` heading, then its fixed `###` subsections in a fixed order if it has any,
-with one `- ` bullet per item and no other prose. A subsection with no items stays empty. A section ends at the next
-`##` heading or at the end of the body.
+with one `- ` bullet per item and no other prose. A subsection with no items stays empty. A section
+ends at the next `##` heading or at the end of the body.
 
 ## Intent
 
@@ -49,7 +49,7 @@ applies whatever the delegation says.
 
 A refined Issue records each material product or design decision its refinement settled, with the
 source that settles it. `plus-ultra:refine-issue` writes it with the approved body, before
-`## Risks and open questions`, and before an Epic's Intent.
+`## Risks and open questions`, and before an Epic's Intent, which still ends the body.
 
 ```markdown
 ## Decisions
@@ -58,6 +58,8 @@ source that settles it. `plus-ultra:refine-issue` writes it with the approved bo
 ```
 
 Each bullet is `- <Source>: <decision>`: one decision and exactly one source, from this fixed set.
+The source is the text before the first `: `; the decision may contain colons. A `Needs you`
+bullet's decision reads `<question>; recommended: <answer>`.
 
 - `Brief` — `docs/product.md`.
 - `Charter` — `docs/charter.md`.
@@ -69,7 +71,8 @@ Each bullet is `- <Source>: <decision>`: one decision and exactly one source, fr
   open decision; once the human answers, it becomes `Human`. An Issue written with a `Needs you`
   bullet is refined but blocked on it.
 
-Name the source that settles the decision; when several do, name the first in this list. A source
+Name the source that settles the decision. A decision the human answered is `Human`, even where a
+document said otherwise; when several documents settle it, name the first in this list. A source
 the repository lacks settles nothing. Repository facts and reversible implementation details are not
 decisions. With none, the section stays empty. Re-refinement keeps earlier bullets unless the
 proposal changes them.
