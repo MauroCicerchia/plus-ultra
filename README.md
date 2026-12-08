@@ -88,16 +88,16 @@ Use plus-ultra:new-project to start a project for [describe the idea].
 Discovery runs first. Nothing is written until you approve `docs/product.md`. A short charter
 follows at `docs/charter.md`: principles, non-goals, the quality bar a Story must meet, and the
 decisions that always come back to you. Whoever directs the work, you or an orchestrator, applies
-it; decline it and nothing is written. If the product has a
-real user interface, a short design conversation follows and produces an approved root `DESIGN.md`
-in the [Google Labs `DESIGN.md` format](https://github.com/google-labs-code/design.md): durable
-visual direction that later refinement and implementation build against, readable by any agent that
-already speaks the convention. Products without a UI skip it entirely. Refinement can later propose a change to that direction, but only as an
-explicit decision you approve — never as a side effect of building a feature. Before anything is
-initialized, you see a short Technical Direction — whether the canonical template fits, the major
-stack and deployment choices, and what is deliberately left out — and approve it. Then the
-repository is initialized, the approved direction is recorded in its `AGENTS.md`, and
-`plus-ultra:roadmap` breaks the direction into Epics and Stories.
+it; decline it and nothing is written. If the product has a real user interface, a short design
+conversation follows and produces an approved root `DESIGN.md` in the [Google Labs `DESIGN.md`
+format](https://github.com/google-labs-code/design.md): durable visual direction that later
+refinement and implementation build against, readable by any agent that already speaks the
+convention. Products without a UI skip it entirely. Refinement can later propose a change to that
+direction, but only as an explicit decision you approve — never as a side effect of building a
+feature. Before anything is initialized, you see a short Technical Direction — whether the canonical
+template fits, the major stack and deployment choices, and what is deliberately left out — and
+approve it. Then the repository is initialized, the approved direction is recorded in its
+`AGENTS.md`, and `plus-ultra:roadmap` breaks the direction into Epics and Stories.
 
 ### An existing repository
 

@@ -48,17 +48,19 @@ from [`assets/charter.md`](./assets/charter.md) and write it only after explicit
 declined charter writes nothing.
 
 Keep it readable by code: the template's sections in order, one `- ` bullet per item, no other
-prose.
+prose. A section with no items stays empty.
 
 - **Principles and taste** — how to choose between acceptable options.
 - **Non-goals** — work to refuse; do not restate the brief's non-goals.
 - **Quality bar** — the gates and evidence a Story needs before it is ready for review.
 - **Always ask** — decisions that always come to the human, whatever else the charter says.
-- **Rules** — answered questions, each `- <rule> (from <link to the decision>)`.
+- **Rules** — answered questions, each `- <rule> (from <link to the decision>)`, where the link is
+  a URL or an Issue or pull request reference such as `#12`.
 
-A focused update works as for the brief. When the human answers a question the charter did not
-settle, propose the answer as one `Rules` bullet citing where it was decided, and change no other
-line, except an older rule it replaces.
+A focused update shows only the items it adds, changes, or removes, and leaves every other line as
+it was. When the human answers a question the charter did not settle, propose the answer as one
+`Rules` bullet citing where it was decided, and change no other line. An answer that contradicts an
+existing item is a contradiction: raise it and change that item only once the human decides.
 
 ## Reading the brief and charter elsewhere
 

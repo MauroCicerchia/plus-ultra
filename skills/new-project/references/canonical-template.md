@@ -26,10 +26,11 @@ piece when it is isolated.
 ## Instantiate into the product root that already exists
 
 The root is not empty by the time you get here: `docs/product.md` is in it, and `DESIGN.md` too when
-the product has an interface, and `docs/charter.md` when the human approved one. Cloning over that root fails, and cloning elsewhere strands the
-approved context outside the generated project. Stage the template under the transient `.context/`
-directory instead, then materialize its working-tree files into the root. Run this only after the
-human approves the Technical Direction. From the project root:
+the product has an interface, and `docs/charter.md` when the human approved one. Cloning over that
+root fails, and cloning elsewhere strands the approved context outside the generated project. Stage
+the template under the transient `.context/` directory instead, then materialize its working-tree
+files into the root. Run this only after the human approves the Technical Direction. From the
+project root:
 
 ```sh
 mkdir -p .context
