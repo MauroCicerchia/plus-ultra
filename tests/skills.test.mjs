@@ -896,6 +896,53 @@ test("product owns a code-readable charter that every skill reading the brief al
   }
 });
 
+test("each Epic records a code-readable Intent that the roadmap approval covers", () => {
+  const reference = read("skills/conventions/references/issue-sections.md");
+  const flat = reference.replace(/\s+/g, " ");
+
+  // One fixed heading, fixed subsections in a fixed order, so code can find them.
+  const block = reference.match(/```markdown\n([\s\S]*?)```/);
+  assert.ok(block, "the reference must show the Intent format as one markdown block");
+  assert.deepEqual(block[1].match(/^#{2,3} .+$/gm), [
+    "## Intent",
+    "### Purpose",
+    "### Non-goals",
+    "### Screens",
+    "### Delegation",
+  ]);
+  assert.match(block[1], /^- designs\/journey\.html#<id>$/m);
+  assert.match(block[1], /^- Delegated$/m);
+  assert.ok(flat.includes("one `- ` bullet per item and no other prose"));
+  assert.ok(flat.includes("A subsection with no items stays empty."));
+  assert.ok(flat.includes("`Purpose` and `Delegation` hold exactly one bullet"));
+  assert.ok(flat.includes("An empty `Screens` means no screen may change without asking."));
+
+  // Neutral delegation values with fixed meanings; the Intent never authorizes integration.
+  assert.ok(
+    flat.includes(
+      "`Delegated`: whoever directs the work may decide within the charter and this Intent without " +
+        "asking, and still brings everything `Always ask` lists to the human. Integration stays with the human."
+    )
+  );
+  assert.ok(flat.includes("`Manual`:"));
+  assert.ok(flat.includes("`Delegated` when `docs/charter.md` exists and `Manual` otherwise"));
+  assert.match(flat, /never authorizes integration/);
+  assert.doesNotMatch(reference, /One For All|Autopilot|Conductor/);
+
+  // conventions documents it; roadmap writes it and shows it with the tree; refine-issue keeps it.
+  assert.match(
+    read("skills/conventions/SKILL.md"),
+    /^\| Epic intent \| `## Intent` in the Epic's body, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
+  );
+  const roadmap = read("skills/roadmap/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(roadmap.includes("Every Epic ends with an `## Intent` section"));
+  assert.ok(roadmap.includes("(../conventions/references/issue-sections.md)"));
+  assert.ok(roadmap.includes("`Delegated` when `docs/charter.md` exists and `Manual` otherwise"));
+  assert.ok(roadmap.includes("Show the complete tree with each Epic's Intent **and** the full mutation list"));
+  const refine = read("skills/refine-issue/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(refine.includes("Keep an Epic's `## Intent` section unless the proposal changes it."));
+});
+
 test("GitHub workflows gate writes behind explicit confirmation", () => {
   const roadmap = read("skills/roadmap/SKILL.md");
   assert.match(roadmap, /\*\*explicit confirmation\*\*/);

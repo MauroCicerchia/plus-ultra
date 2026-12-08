@@ -32,7 +32,7 @@ GitHub write.
    Only then edit `DESIGN.md` — minimally, keeping every unaffected part verbatim — and still record
    the feature's approved reference in the Issue.
 4. **Whether a spec is warranted.** Note in the Issue when complexity or risk justifies a separate
-   technical contract. Do not create one here; `plus-ultra:implement-issue` decides and writes it.
+   technical contract. `plus-ultra:implement-issue` decides and writes it.
 
 ## Proposal
 
@@ -62,7 +62,8 @@ Propose a supported title, labels, milestone, or parent. Use this body:
 ## Risks and open questions
 ```
 
-Keep anything still uncertain as an explicit open question rather than inventing a requirement.
+Keep anything uncertain as an open question; never invent a requirement. Keep an Epic's
+`## Intent` section unless the proposal changes it.
 
 ## Verification
 

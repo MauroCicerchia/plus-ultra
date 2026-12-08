@@ -43,9 +43,12 @@ Issue is done. Do not add a competing "done" label.
 2. Decompose before writing anything, unless the human asks only for a UI journey for a product
    already underway; then the existing tree stands and step 3 applies. Every Story needs an
    outcome-oriented title, context, acceptance criteria, and its dependencies. Cross-epic ordering
-   lives in the dependency text; sub-issue links express ownership, not scheduling.
-3. Show the complete tree **and** the full mutation list: labels to create, any milestone, each
-   Epic and Story, and each parent-child link. When the repository has a root `DESIGN.md` and no
+   lives in the dependency text; sub-issue links express ownership, not scheduling. Every Epic ends
+   with an `## Intent` section per
+   [`issue-sections.md`](../conventions/references/issue-sections.md); its delegation defaults to
+   `Delegated` when `docs/charter.md` exists and `Manual` otherwise.
+3. Show the complete tree with each Epic's Intent **and** the full mutation list: labels to create,
+   any milestone, each Epic and Story, and each parent-child link. When the repository has a root `DESIGN.md` and no
    `designs/journey.html`, show a UI journey with them, per
    [`references/journey-design.md`](./references/journey-design.md), which also covers a product
    already underway that asks only for a journey. Without a `DESIGN.md`, propose none; when the
