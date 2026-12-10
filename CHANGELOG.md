@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.4.0...v2.5.0) (2026-12-10)
+
+
+### Features
+
+* **conventions:** mark a human step that comes after the merge ([#132](https://github.com/MauroCicerchia/plus-ultra/issues/132)) ([46a6173](https://github.com/MauroCicerchia/plus-ultra/commit/46a6173ea4357ac202b0d8b1db9b9c6a58b2093b)), closes [#131](https://github.com/MauroCicerchia/plus-ultra/issues/131)
+
 ## [2.4.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.3.0...v2.4.0) (2026-12-10)
 
 
