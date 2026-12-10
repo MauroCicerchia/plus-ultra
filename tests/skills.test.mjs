@@ -1018,10 +1018,11 @@ function readYourSteps(section) {
   const errors = [];
   const order = ["How", "Blocks", "Done", "Record"];
   let last = null;
-  for (const line of section.split("\n").filter((text) => text.trim() !== "")) {
-    const step = line.match(/^(\d+)\. (\S.*)$/);
-    const label = line.match(/^ {3}- (How|Blocks|Done|Record): (\S.*)$/);
-    const action = line.match(/^ {5}\d+\. \S/);
+  let actions = 0;
+  for (const line of section.replace(/\n+$/, "").split("\n")) {
+    const step = line.match(/^(\d+)\. (\S.*\S|\S)$/);
+    const label = line.match(/^ {3}- (How|Blocks|Done|Record): (\S.*\S|\S)$/);
+    const action = line.match(/^ {5}(\d+)\. \S(?:.*\S)?$/);
     if (step) {
       if (Number(step[1]) !== steps.length + 1) errors.push(`step ${step[1]} is out of order`);
       steps.push({ what: step[2], labels: [] });
@@ -1036,6 +1037,8 @@ function readYourSteps(section) {
       current[label[1]] = label[2];
       last = label[1];
     } else if (action && (last === "How" || last === "action")) {
+      actions = last === "How" ? 1 : actions + 1;
+      if (Number(action[1]) !== actions) errors.push(`step ${steps.length}: action ${action[1]} is out of order`);
       last = "action";
     } else {
       errors.push(`unexpected line: ${line}`);
@@ -1058,9 +1061,9 @@ function criterionWaits(body) {
   const criteria = body.match(/^## Acceptance Criteria\n([\s\S]*?)(?=^## |(?![\s\S]))/m)[1];
   return criteria
     .split("\n")
-    .map((line) => line.match(/\(after your steps? (\d+(?:, \d+)*)\)$/))
+    .map((line) => line.match(/\(after your (?:step (\d+)|steps (\d+(?:, \d+)+))\)$/))
     .filter(Boolean)
-    .map((match) => match[1].split(", ").map(Number));
+    .map((match) => (match[1] ?? match[2]).split(", ").map(Number));
 }
 
 const STORY_WITH_HUMAN_STEPS = `## Goal
@@ -1133,6 +1136,11 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
     "Acceptance criteria hold only observable outcomes",
     "`(after your step N)`",
     "`(after your steps N, M)`",
+    "Nothing follows the marker, not even a period.",
+    "with no blank line inside the section",
+    "indented three spaces",
+    "indented five spaces",
+    "in free text",
   ]) {
     assert.ok(flat.includes(phrase), `the reference must say: ${phrase}`);
   }
@@ -1167,6 +1175,12 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   assert.notDeepEqual(broken(", in a comment on this Issue", ", in the PR body"), [], "results go on the Issue");
   assert.notDeepEqual(broken("3. Try", "4. Try"), [], "steps are numbered in order");
   assert.notDeepEqual(broken("   - Done: you land", "   Some prose.\n   - Done: you land"), [], "no other prose");
+  assert.notDeepEqual(broken("\n2. Set", "\n\n2. Set"), [], "no blank line inside the section");
+  assert.notDeepEqual(broken("     2. Add", "     3. Add"), [], "How's actions are numbered in order");
+  assert.notDeepEqual(broken("  - How: in Google", "    - How: in Google"), [], "bullets are indented three spaces");
+  const marker = (text) => criterionWaits(STORY_WITH_HUMAN_STEPS.replace("(after your step 3)", text));
+  assert.deepEqual(marker("(after your step 3)."), [[1, 2]], "nothing follows the marker");
+  assert.deepEqual(marker("(after your steps 3)"), [[1, 2]], "one step uses `step`");
 
   // refine-issue writes it after the criteria; conventions points to the format; review reads the marker.
   const refineRaw = read("skills/refine-issue/SKILL.md");

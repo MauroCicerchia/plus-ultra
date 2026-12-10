@@ -2,7 +2,8 @@
 
 Some Issue sections are read by whoever directs the work, a person or a program, so their shape is
 fixed. Each has one `##` heading, then its fixed `###` subsections in a fixed order if it has any,
-with one `- ` bullet per item and no other prose, unless its own format below says otherwise. A subsection with no items stays empty. A section
+with one `- ` bullet per item and no other prose, unless its own format below says
+otherwise. A subsection with no items stays empty. A section
 ends at the next `##` heading or at the end of the body.
 
 ## Intent
@@ -97,12 +98,15 @@ approval, or a check on a real device. Reviewing and merging the pull request ar
    - Record: <what to record>, in a comment on this Issue
 ```
 
-Number the steps `1.`, `2.`, … in the order to do them. Each step's first line says what to do.
-Its bullets follow in this order, each label at most once and nothing else:
+Number the steps `1.`, `2.`, … in the order to do them, with no blank line inside the section.
+Each step's first line says what to do. Its bullets follow, indented three spaces, in this order,
+each label at most once and nothing else:
 
 - `How:` — required, and concrete enough to do without asking. When the step needs several
-  actions, it continues with an indented numbered sub-list, one action per item.
-- `Blocks:` — what waits on the step. `Blocks:` is left out when the step blocks nothing.
+  actions, it continues with a numbered sub-list indented five spaces, one action per item,
+  numbered from `1.`.
+- `Blocks:` — what waits on the step, in free text. `Blocks:` is left out when the step blocks
+  nothing.
 - `Done:` — required: what done looks like.
 - `Record:` — only when the result must be recorded: what to record, ending
   `, in a comment on this Issue`.
@@ -111,5 +115,6 @@ Its bullets follow in this order, each label at most once and nothing else:
 unchanged.
 
 Acceptance criteria hold only observable outcomes; the human's work is a step, never a criterion. A
-criterion that can only be proven after a step ends with `(after your step N)`, or
-`(after your steps N, M)` for several, where each number is a step in this section.
+criterion that can only be proven after a step ends with `(after your step N)` for one step, or
+`(after your steps N, M)` for several, where each number is a step in this section. Nothing follows
+the marker, not even a period.
