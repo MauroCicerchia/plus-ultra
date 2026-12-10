@@ -34,9 +34,10 @@ as a future manual rollout procedure and preserve them for the human who owns in
 
 ## Handoff
 
-Give the human the concrete review or preparation result: branch, PR or stack link/identifier,
-verification performed, and any remaining risks or follow-up. Use a clear terminal statement such
-as: `Ready for integration; awaiting human action.`
+End with a few lines: what is ready, the PR or stack link, and what the human must do, if anything.
+Verification, risks, and follow-up belong in the PR, not repeated in the message. Add no line that
+only restates this boundary or what you did not do; say it only when the human must act on it, such
+as a draft PR to mark ready.
 
 ## Platform limits
 
