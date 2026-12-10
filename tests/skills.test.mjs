@@ -1202,6 +1202,115 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   assert.ok(review.includes("waiting on step N"));
 });
 
+// The body implement-issue writes from assets/pr-body.md for an Issue: the template's
+// sections in order, with the Issue's `## Your steps` copied unchanged, or the section
+// left out when the Issue has none, then a line a host may append after the body.
+function prBodyFor(issueBody) {
+  const steps = yourStepsSection(issueBody);
+  const sections = read("skills/implement-issue/assets/pr-body.md")
+    .split(/^(?=## )/m)
+    .flatMap((section) => {
+      if (!section.startsWith("## Your steps\n")) return [section];
+      return steps === null ? [] : [`## Your steps\n${steps}`];
+    });
+  return `${sections.join("")}\nGenerated with a coding agent\n`;
+}
+
+// What breaks the final-message contract: more than a few lines, no PR link, no count of
+// the human's steps, a PR body section repeated, or a line that only restates the boundary.
+function finalReportProblems(message, prBody) {
+  const problems = [];
+  const lines = message.split("\n").filter((line) => line.trim());
+  if (lines.length > 4) problems.push("longer than a few lines");
+  if (!/https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/pull\/\d+/.test(message)) problems.push("no PR link");
+  if (!/\b(?:no|\d+) steps?\b/i.test(message)) problems.push("no count of the human's steps");
+  const repeated = prBody
+    .split("\n")
+    .map((line) => line.replace(/^#+ |^ *(?:- |\d+\. )/, "").trim())
+    .filter((line) => line.length > 3 && message.toLowerCase().includes(line.toLowerCase()));
+  if (repeated.length > 0) problems.push(`repeats the PR body: ${repeated[0]}`);
+  if (/awaiting human action|\b(?:have not|haven't|did not|didn't) (?:merged?|changed|pushed|tagged|released)\b/i.test(message)) {
+    problems.push("restates the integration boundary");
+  }
+  return problems;
+}
+
+const SHORT_REPORT = `Ready for review: https://github.com/acme/brote/pull/161
+Google sign-in on Preview waits on 3 steps of yours; they are in the PR.
+`;
+
+const LONG_REPORT = `Ready for review: https://github.com/acme/brote/pull/161
+
+## What changed
+- "Continue with Google" is the first action on the sign-in screen.
+
+## How it was verified
+- node --test passed.
+
+## Your steps
+1. Create the app's Google OAuth client and publish its consent screen.
+2. Set the client on the Preview auth branch.
+3. Try Google sign-in on a real iPhone inside the installed app.
+
+Ready for review; awaiting human action. I haven't merged anything.
+`;
+
+test("the pull request carries the human's steps and the final message stays short", () => {
+  // The PR body template places the steps between verification and risks, so another section
+  // always ends them, and says to copy the Issue's unchanged or leave the section out.
+  const template = read("skills/implement-issue/assets/pr-body.md");
+  const headings = template.match(/^## .+$/gm);
+  const at = headings.indexOf("## Your steps");
+  assert.deepEqual(headings.slice(at - 1, at + 2), ["## How it was verified", "## Your steps", "## Assumptions and risks"]);
+  const flat = template.replace(/\s+/g, " ");
+  for (const phrase of ["`## Your steps`, copied unchanged", "`issue-sections.md`", "Leave the section out when there are none"]) {
+    assert.ok(flat.includes(phrase), `the PR body template must say: ${phrase}`);
+  }
+
+  // With steps, a program reads the same steps from the PR as from the Issue, despite text after the body.
+  const withSteps = prBodyFor(STORY_WITH_HUMAN_STEPS);
+  const fromPr = readYourSteps(yourStepsSection(withSteps));
+  assert.deepEqual(fromPr.errors, []);
+  assert.deepEqual(fromPr.steps, readYourSteps(yourStepsSection(STORY_WITH_HUMAN_STEPS)).steps);
+  // Without steps, the PR has no section and keeps the rest.
+  const withoutSteps = prBodyFor(STORY_WITHOUT_HUMAN_STEPS);
+  assert.equal(yourStepsSection(withoutSteps), null);
+  assert.match(withoutSteps, /^## How it was verified\n[\s\S]*^## Assumptions and risks$/m);
+
+  // implement-issue ends with a few lines that point to the PR instead of repeating it.
+  const implement = read("skills/implement-issue/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(implement.includes("it holds the full record, with the human's steps"));
+  assert.ok(implement.includes("Report in a few lines what is ready, the PR URL, and how many steps are the human's"));
+  assert.ok(implement.includes("never repeat the PR body"));
+  assert.doesNotMatch(implement, /report the branch, URL, verification/);
+
+  // The fixtures: a short report meets the contract; a report that is a second PR body does not.
+  assert.deepEqual(finalReportProblems(SHORT_REPORT, withSteps), []);
+  const problems = finalReportProblems(LONG_REPORT, withSteps);
+  for (const problem of ["longer than a few lines", "repeats the PR body", "restates the integration boundary"]) {
+    assert.ok(problems.some((found) => found.startsWith(problem)), `the long report must fail: ${problem}`);
+  }
+  assert.deepEqual(finalReportProblems("Ready for review: https://github.com/acme/brote/pull/162\nNo steps are yours.\n", withoutSteps), []);
+  assert.ok(finalReportProblems("Ready for review.\n", withoutSteps).includes("no PR link"));
+
+  // The boundary's handoff no longer suggests a line that only restates it.
+  const boundary = read("skills/integration-boundary/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(boundary.includes("End with a few lines: what is ready, the PR or stack link, and what the human must do, if anything"));
+  assert.ok(boundary.includes("Add no line that only restates this boundary or what you did not do; say it only when the human must act on it"));
+  for (const skill of SKILLS) {
+    assert.doesNotMatch(read(`skills/${skill}/SKILL.md`), /awaiting human action/i, `${skill} must not script a boundary line`);
+  }
+
+  // refine-issue asks with its recommendation first and links a proposal file instead of pasting it.
+  const refine = read("skills/refine-issue/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(
+    refine.includes(
+      "Lead the ask with your recommendation, link a proposal file instead of pasting it, and omit what you have not done"
+    )
+  );
+  assert.doesNotMatch(read("commands/refine-issue.md"), /complete proposal/);
+});
+
 test("GitHub workflows gate writes behind explicit confirmation", () => {
   const roadmap = read("skills/roadmap/SKILL.md");
   assert.match(roadmap, /\*\*explicit confirmation\*\*/);

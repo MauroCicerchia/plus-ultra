@@ -136,6 +136,9 @@ never gains them implicitly.
 A separate `specs/NNN-slug.md` is written only when a durable technical decision has to exist before
 the code does. A refined Issue is the contract for everything else.
 
+The pull request carries the full record, with your steps copied from the Issue. The agent's last
+message is a few lines: what is ready, the link, and how many steps are yours.
+
 ## Guardrails
 
 Deterministic, cheap, and each one derived from a real failure. On Claude Code and Codex these run

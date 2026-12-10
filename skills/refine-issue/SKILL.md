@@ -7,22 +7,22 @@ description: Use when a GitHub Issue needs to become ready to implement — reso
 
 Accept one positive Issue number. Read the Issue, labels, parent, touched areas, and `docs/product.md`
 and `docs/charter.md` when present. If it conflicts with either, say so and ask.
-Follow `plus-ultra:conventions` for the required `gh` version and check write permission before any
-GitHub write.
+Follow `plus-ultra:conventions` for the `gh` version; check write permission before any GitHub
+write.
 
 ## What refinement decides
 
 1. **Product ambiguity.** Settle each open decision that would change what gets built, and record
    its source in `## Decisions` per
    [`issue-sections.md`](../conventions/references/issue-sections.md). Ask about each one nothing
-   settles, `Needs you`, with a recommendation. Do not ask what the repository already answers, or
-   about reversible implementation details.
+   settles, `Needs you`, with a recommendation. Never ask what the repository answers, or about
+   reversible implementation details.
 2. **Acceptance criteria.** Only observable outcomes a reviewer can check. Human-only work goes
    in `## Your steps` per `issue-sections.md`; a criterion waiting on it ends
    `(after your step N)`.
 3. **Design checkpoint.** Decide whether the Story involves significant visual or interaction
    decisions. If there is no significant UI, say so, move on, and read no design context at all.
-   If there is, read root `DESIGN.md` when it exists — it is the approved product-level visual
+   If there is, read root `DESIGN.md` when it exists — the approved product-level visual
    direction — and produce one concrete proposal consistent with that direction. The preferred
    reference is a self-contained HTML file at `designs/<issue>-<slug>.html`, built and
    handed off per [feature-design.md](./references/feature-design.md). A screenshot or described
@@ -34,13 +34,13 @@ GitHub write.
    with the smallest corresponding `DESIGN.md` change, and get explicit human approval for both.
    Only then edit `DESIGN.md` — minimally, keeping every unaffected part verbatim — and still record
    the feature's approved reference in the Issue.
-4. **Whether a spec is warranted.** Note in the Issue when complexity or risk justifies one;
-   `plus-ultra:implement-issue` decides and writes it.
+4. **Whether a spec is warranted.** Note it in the Issue when complexity or risk justifies
+   one; implementation decides.
 
 ## Proposal
 
 Classify the Issue as a Story or an Epic. An Epic may be refined, but
-it is never ready to implement: finish by proposing the Stories it decomposes into and hand those
+it is never ready to implement: finish by proposing its Stories and hand them
 to `plus-ultra:roadmap`. Only a Story, or an untyped Issue
 in an existing repository, may be marked ready for `plus-ultra:implement-issue`.
 
@@ -74,12 +74,13 @@ Keep anything uncertain as an open question; never invent a requirement. Keep an
 
 ## Verification
 
-When no verification-relevant implementation input changed, skip application tests, typecheck,
-lint, and build. Validate owned artifacts and handoffs per [verification.md](./references/verification.md).
+With no verification-relevant implementation input changed, skip tests, typecheck, lint, and
+build; validate owned artifacts per [verification.md](./references/verification.md).
 
 Do not edit the Issue, add labels, set a milestone, or create a parent-child link until the user
-gives **explicit confirmation** of the displayed proposal. On confirmation, make exactly those
-edits and report the Issue URL.
+gives **explicit confirmation** of the proposal. Lead the ask with your recommendation, link a
+proposal file instead of pasting it, and omit what you have not done. On confirmation, make exactly
+those edits and report the Issue URL.
 
 Finish with one readiness statement: **refined and approved** once material product and design
 decisions are settled; **ready for implementation** once its dependencies and any approved design

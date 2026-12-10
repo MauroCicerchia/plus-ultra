@@ -84,10 +84,10 @@ but do not silently act on, findings you judge incorrect.
 
 ## 8. Pull request, then stop
 
-Create or update the PR from [`pr-body.md`](./assets/pr-body.md), link the Issue, and report the
-branch, URL, verification, assumptions, and what to review first.
+Create or update the PR from [`pr-body.md`](./assets/pr-body.md) and link the Issue; it holds the
+full record, with the human's steps.
 
-`plus-ultra:integration-boundary` applies: never merge, enable auto-merge, push the default branch,
-or publish a release or tag. End at **ready for review** and stop.
+`plus-ultra:integration-boundary` applies. Report in a few lines what is ready, the PR URL, and how
+many steps are the human's; never repeat the PR body. End at **ready for review** and stop.
 
 Add one harness-feedback line only when this Issue exposed real Plus Ultra friction. Never file it.
