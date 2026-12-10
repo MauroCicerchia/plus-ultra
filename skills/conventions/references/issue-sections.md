@@ -114,6 +114,9 @@ each label at most once and nothing else:
 `Blocks:`, `Done:` and `Record:` are one line each. Write every step so it can be copied elsewhere
 unchanged.
 
+A step that can only be done after the pull request merges ends its first line with exactly
+` (after the merge)`. Nothing follows it, not even a period, and no other line carries it.
+
 Acceptance criteria hold only observable outcomes; the human's work is a step, never a criterion. A
 criterion that can only be proven after a step ends with `(after your step N)` for one step, or
 `(after your steps N, M)` for several, where each number is a step in this section. Nothing follows
