@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.3.0...v2.4.0) (2026-12-10)
+
+
+### Features
+
+* **implement-issue:** end with a short report and the human's steps in the PR ([#130](https://github.com/MauroCicerchia/plus-ultra/issues/130)) ([0933a68](https://github.com/MauroCicerchia/plus-ultra/commit/0933a685db578c48f90461233f6c1e05d11b6138)), closes [#127](https://github.com/MauroCicerchia/plus-ultra/issues/127)
+* **refine-issue:** write the human's steps apart from the acceptance criteria ([#128](https://github.com/MauroCicerchia/plus-ultra/issues/128)) ([0b14c18](https://github.com/MauroCicerchia/plus-ultra/commit/0b14c184a2b6e6dfc11d3230a118fc2ee0cf3cd0))
+
 ## [2.3.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.2.0...v2.3.0) (2026-12-08)
 
 
