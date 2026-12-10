@@ -932,7 +932,7 @@ test("each Epic records a code-readable Intent that the roadmap approval covers"
   // conventions documents it; roadmap writes it and shows it with the tree; refine-issue keeps it.
   assert.match(
     read("skills/conventions/SKILL.md"),
-    /^\| Epic intent \| `## Intent` in the Epic's body, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
+    /^\| Epic intent[^|]* \| `## Intent`[^|]* in Issue bodies, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
   );
   const roadmap = read("skills/roadmap/SKILL.md").replace(/\s+/g, " ");
   assert.ok(roadmap.includes("Every Epic ends with an `## Intent` section"));
@@ -990,7 +990,7 @@ test("a refined Issue records each decision with the source that settles it", ()
   // conventions points to it; refine-issue proposes it and leaves the format to the reference.
   assert.match(
     read("skills/conventions/SKILL.md"),
-    /^\| Refinement decisions \| `## Decisions` in a refined Issue's body, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
+    /^\| [^|]*refinement decisions[^|]* \| [^|]*`## Decisions`[^|]* in Issue bodies, per \[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
   );
   const refineRaw = read("skills/refine-issue/SKILL.md");
   const refine = refineRaw.replace(/\s+/g, " ");
@@ -1001,6 +1001,191 @@ test("a refined Issue records each decision with the source that settles it", ()
   );
   assert.ok(refine.includes("(../conventions/references/issue-sections.md)"));
   assert.match(refine, /`Needs you`/);
+});
+
+// The `## Your steps` section of an Issue body, or null when it has none. It ends
+// at the next `##` heading or at the end of the body.
+function yourStepsSection(body) {
+  const match = body.match(/^## Your steps\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  return match ? match[1] : null;
+}
+
+// Reads a `## Your steps` section the way a program directing the work would,
+// per skills/conventions/references/issue-sections.md, and returns its steps
+// plus every way it breaks the format.
+function readYourSteps(section) {
+  const steps = [];
+  const errors = [];
+  const order = ["How", "Blocks", "Done", "Record"];
+  let last = null;
+  for (const line of section.split("\n").filter((text) => text.trim() !== "")) {
+    const step = line.match(/^(\d+)\. (\S.*)$/);
+    const label = line.match(/^ {3}- (How|Blocks|Done|Record): (\S.*)$/);
+    const action = line.match(/^ {5}\d+\. \S/);
+    if (step) {
+      if (Number(step[1]) !== steps.length + 1) errors.push(`step ${step[1]} is out of order`);
+      steps.push({ what: step[2], labels: [] });
+      last = "step";
+    } else if (label && steps.length > 0) {
+      const current = steps.at(-1);
+      const previous = current.labels.at(-1);
+      if (previous && order.indexOf(label[1]) <= order.indexOf(previous)) {
+        errors.push(`step ${steps.length}: ${label[1]} after ${previous}`);
+      }
+      current.labels.push(label[1]);
+      current[label[1]] = label[2];
+      last = label[1];
+    } else if (action && (last === "How" || last === "action")) {
+      last = "action";
+    } else {
+      errors.push(`unexpected line: ${line}`);
+    }
+  }
+  steps.forEach((step, index) => {
+    for (const required of ["How", "Done"]) {
+      if (!step.labels.includes(required)) errors.push(`step ${index + 1} has no ${required}`);
+    }
+    if (step.Record && !/, in a comment on this Issue$/.test(step.Record)) {
+      errors.push(`step ${index + 1} records its result somewhere other than a comment on the Issue`);
+    }
+  });
+  if (steps.length === 0) errors.push("a Your steps section must hold at least one step");
+  return { steps, errors };
+}
+
+// The step numbers each acceptance criterion waits on, from its trailing marker.
+function criterionWaits(body) {
+  const criteria = body.match(/^## Acceptance Criteria\n([\s\S]*?)(?=^## |(?![\s\S]))/m)[1];
+  return criteria
+    .split("\n")
+    .map((line) => line.match(/\(after your steps? (\d+(?:, \d+)*)\)$/))
+    .filter(Boolean)
+    .map((match) => match[1].split(", ").map(Number));
+}
+
+const STORY_WITH_HUMAN_STEPS = `## Goal
+
+An invited tester signs in with Google in the installed app.
+
+## Acceptance Criteria
+
+- [ ] "Continue with Google" is the first action on the sign-in screen.
+- [ ] A refused sign-in creates no account and shows the invitation message.
+- [ ] Google sign-in works on Preview with the app's own OAuth client (after your steps 1, 2)
+- [ ] The session stays inside the installed app on a real iPhone (after your step 3)
+
+## Your steps
+1. Create the app's Google OAuth client and publish its consent screen.
+   - How: in Google Cloud Console, create a Web OAuth client and publish the consent screen:
+     1. APIs & Services › Credentials › Create credentials › OAuth client ID › Web application.
+     2. Add the redirect URI \`https://<preview-auth-host>/callback/google\`.
+     3. OAuth consent screen › Publish app, with the privacy policy URL.
+   - Blocks: step 2
+   - Done: the consent screen reads "In production" and you hold the client ID and secret.
+2. Set the client on the Preview auth branch.
+   - How: run \`neonctl auth oauth set google --branch preview --client-id <id> --client-secret <secret>\`.
+   - Blocks: Google sign-in on Preview
+   - Done: "Continue with Google" on Preview opens Google's consent screen with the app's name.
+3. Try Google sign-in on a real iPhone inside the installed app.
+   - How: on Preview, Share › Add to Home Screen, open the app from the home screen, tap "Continue with Google".
+   - Done: you land on the home screen signed in, or you know it failed.
+   - Record: whether the session stayed inside the installed app, in a comment on this Issue
+
+## Dependencies
+
+None.
+`;
+
+const STORY_WITHOUT_HUMAN_STEPS = `## Goal
+
+Plants sort by next watering.
+
+## Acceptance Criteria
+
+- [ ] The plant list shows the plant that needs water soonest first.
+
+## Dependencies
+
+None.
+`;
+
+test("a refined Story lists the human's steps apart from its acceptance criteria", () => {
+  const reference = read("skills/conventions/references/issue-sections.md");
+  const flat = reference.replace(/\s+/g, " ");
+
+  // The reference shows the fixed format as one markdown block, and that block reads cleanly.
+  const blocks = [...reference.matchAll(/```markdown\n([\s\S]*?)```/g)].map((match) => match[1]);
+  const block = blocks.find((body) => body.startsWith("## Your steps\n"));
+  assert.ok(block, "the reference must show the Your steps format as one markdown block");
+  const example = readYourSteps(yourStepsSection(block));
+  assert.deepEqual(example.errors, []);
+  assert.deepEqual(example.steps[0].labels, ["How", "Blocks", "Done", "Record"]);
+  assert.match(block, /^ {5}1\. /m, "the example must show How's numbered sub-list");
+  for (const phrase of [
+    "work only the human can do",
+    "Reviewing and merging the pull request are never steps",
+    "An Issue with no such work has no `## Your steps` section",
+    "after `## Acceptance Criteria` and before `## Dependencies`",
+    "concrete enough to do without asking",
+    "`Blocks:` is left out when the step blocks nothing",
+    "`Blocks:`, `Done:` and `Record:` are one line each",
+    ", in a comment on this Issue",
+    "Acceptance criteria hold only observable outcomes",
+    "`(after your step N)`",
+    "`(after your steps N, M)`",
+  ]) {
+    assert.ok(flat.includes(phrase), `the reference must say: ${phrase}`);
+  }
+  assert.doesNotMatch(reference, /One For All|Autopilot|Conductor/);
+
+  // A Story with human work: the steps read cleanly, and each criterion waits on a step that exists.
+  const { steps, errors } = readYourSteps(yourStepsSection(STORY_WITH_HUMAN_STEPS));
+  assert.deepEqual(errors, []);
+  assert.equal(steps.length, 3);
+  assert.equal(steps[2].Blocks, undefined, "a step that blocks nothing has no Blocks line");
+  const waits = criterionWaits(STORY_WITH_HUMAN_STEPS);
+  assert.deepEqual(waits, [[1, 2], [3]]);
+  for (const number of waits.flat()) assert.ok(number <= steps.length, `step ${number} must exist`);
+  assert.ok(
+    STORY_WITH_HUMAN_STEPS.indexOf("## Acceptance Criteria") < STORY_WITH_HUMAN_STEPS.indexOf("## Your steps") &&
+      STORY_WITH_HUMAN_STEPS.indexOf("## Your steps") < STORY_WITH_HUMAN_STEPS.indexOf("## Dependencies")
+  );
+
+  // A Story without human work has no section and no criterion waiting on one.
+  assert.equal(yourStepsSection(STORY_WITHOUT_HUMAN_STEPS), null);
+  assert.deepEqual(criterionWaits(STORY_WITHOUT_HUMAN_STEPS), []);
+
+  // The reader rejects what the format forbids, so the checks above mean something.
+  const broken = (from, to) => readYourSteps(yourStepsSection(STORY_WITH_HUMAN_STEPS.replace(from, to))).errors;
+  assert.notDeepEqual(broken(/^ {3}- Done: you land.*\n/m, ""), [], "a step needs Done");
+  assert.notDeepEqual(broken(/^ {3}- How: run .*\n/m, ""), [], "a step needs How");
+  assert.notDeepEqual(
+    broken("   - Blocks: Google sign-in on Preview\n   - Done: ", "   - Done: x\n   - Blocks: "),
+    [],
+    "Blocks comes before Done"
+  );
+  assert.notDeepEqual(broken(", in a comment on this Issue", ", in the PR body"), [], "results go on the Issue");
+  assert.notDeepEqual(broken("3. Try", "4. Try"), [], "steps are numbered in order");
+  assert.notDeepEqual(broken("   - Done: you land", "   Some prose.\n   - Done: you land"), [], "no other prose");
+
+  // refine-issue writes it after the criteria; conventions points to the format; review reads the marker.
+  const refineRaw = read("skills/refine-issue/SKILL.md");
+  const refine = refineRaw.replace(/\s+/g, " ");
+  const template = refineRaw.match(/```markdown\n([\s\S]*?)```/)[1];
+  const headings = template.match(/^## .+$/gm);
+  assert.deepEqual(
+    headings.slice(headings.indexOf("## Acceptance Criteria"), headings.indexOf("## Acceptance Criteria") + 3),
+    ["## Acceptance Criteria", "## Your steps", "## Dependencies"]
+  );
+  assert.match(refine, /Only observable outcomes a reviewer can check\. Human-only work goes in `## Your steps`/);
+  assert.ok(refine.includes("`(after your step N)`"));
+  assert.match(
+    read("skills/conventions/SKILL.md"),
+    /^\| [^|]*human's steps \| [^|]*`## Your steps`[^|]*\[`issue-sections\.md`\]\(\.\/references\/issue-sections\.md\) \| n\/a \|$/m
+  );
+  const review = read("skills/implement-issue/references/code-review.md").replace(/\s+/g, " ");
+  assert.ok(review.includes("`(after your step N)`"));
+  assert.ok(review.includes("waiting on step N"));
 });
 
 test("GitHub workflows gate writes behind explicit confirmation", () => {

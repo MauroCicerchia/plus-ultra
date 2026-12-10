@@ -2,7 +2,7 @@
 
 Some Issue sections are read by whoever directs the work, a person or a program, so their shape is
 fixed. Each has one `##` heading, then its fixed `###` subsections in a fixed order if it has any,
-with one `- ` bullet per item and no other prose. A subsection with no items stays empty. A section
+with one `- ` bullet per item and no other prose, unless its own format below says otherwise. A subsection with no items stays empty. A section
 ends at the next `##` heading or at the end of the body.
 
 ## Intent
@@ -78,3 +78,38 @@ decisions. With none, the section stays empty. Re-refinement keeps earlier bulle
 proposal changes them.
 
 A recorded decision never authorizes integration, whatever its source.
+
+## Your steps
+
+A refined Story lists the work only the human can do, apart from its acceptance criteria:
+something in an account, console, or credential the agent cannot reach, a payment, an outside
+approval, or a check on a real device. Reviewing and merging the pull request are never steps.
+`plus-ultra:refine-issue` writes the section after `## Acceptance Criteria` and before
+`## Dependencies`. An Issue with no such work has no `## Your steps` section.
+
+```markdown
+## Your steps
+1. <what to do, in one short line>
+   - How: <where to go, what to enter or which value to use, which command to run>
+     1. <one action, with exact menus, values, or `commands`>
+   - Blocks: <the step or outcome that waits on it>
+   - Done: <what done looks like>
+   - Record: <what to record>, in a comment on this Issue
+```
+
+Number the steps `1.`, `2.`, … in the order to do them. Each step's first line says what to do.
+Its bullets follow in this order, each label at most once and nothing else:
+
+- `How:` — required, and concrete enough to do without asking. When the step needs several
+  actions, it continues with an indented numbered sub-list, one action per item.
+- `Blocks:` — what waits on the step. `Blocks:` is left out when the step blocks nothing.
+- `Done:` — required: what done looks like.
+- `Record:` — only when the result must be recorded: what to record, ending
+  `, in a comment on this Issue`.
+
+`Blocks:`, `Done:` and `Record:` are one line each. Write every step so it can be copied elsewhere
+unchanged.
+
+Acceptance criteria hold only observable outcomes; the human's work is a step, never a criterion. A
+criterion that can only be proven after a step ends with `(after your step N)`, or
+`(after your steps N, M)` for several, where each number is a step in this section.

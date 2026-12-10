@@ -31,8 +31,7 @@ it, a pull request based on another pull request's branch is still a valid stack
 | Project design brief, for a product with a UI | `DESIGN.md` at the root | yes |
 | UI journey, for a product with a UI | `designs/journey.html` | yes |
 | Work items | GitHub Issues | n/a |
-| Epic intent | `## Intent` in the Epic's body, per [`issue-sections.md`](./references/issue-sections.md) | n/a |
-| Refinement decisions | `## Decisions` in a refined Issue's body, per [`issue-sections.md`](./references/issue-sections.md) | n/a |
+| Epic intent, refinement decisions, human's steps | `## Intent`, `## Decisions`, `## Your steps` in Issue bodies, per [`issue-sections.md`](./references/issue-sections.md) | n/a |
 | Optional technical spec | `specs/NNN-slug.md` | yes |
 | Optional design reference | Issue comment, `designs/`, or a link | as convenient |
 | Plans, notes, scratch work | `.context/` | **no** |
