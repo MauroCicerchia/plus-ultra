@@ -17,13 +17,14 @@ GitHub write.
    [`issue-sections.md`](../conventions/references/issue-sections.md). Ask about each one nothing
    settles, `Needs you`, with a recommendation. Do not ask what the repository already answers, or
    about reversible implementation details.
-2. **Acceptance criteria.** Write criteria a reviewer can check against a diff: observable
-   behaviour, not implementation steps.
+2. **Acceptance criteria.** Only observable outcomes a reviewer can check. Human-only work goes
+   in `## Your steps` per `issue-sections.md`; a criterion waiting on it ends
+   `(after your step N)`.
 3. **Design checkpoint.** Decide whether the Story involves significant visual or interaction
    decisions. If there is no significant UI, say so, move on, and read no design context at all.
    If there is, read root `DESIGN.md` when it exists — it is the approved product-level visual
    direction — and produce one concrete proposal consistent with that direction. The preferred
-   reference is a self-contained HTML file at `designs/<issue>-<slug>.html`, built, validated, and
+   reference is a self-contained HTML file at `designs/<issue>-<slug>.html`, built and
    handed off per [feature-design.md](./references/feature-design.md). A screenshot or described
    reference is the fallback when a rendered page would not help. One explicit human
    approval may cover both the displayed Issue proposal and the concrete design when presented
@@ -33,12 +34,12 @@ GitHub write.
    with the smallest corresponding `DESIGN.md` change, and get explicit human approval for both.
    Only then edit `DESIGN.md` — minimally, keeping every unaffected part verbatim — and still record
    the feature's approved reference in the Issue.
-4. **Whether a spec is warranted.** Note in the Issue when complexity or risk justifies a separate
-   technical contract. Do not create one here; `plus-ultra:implement-issue` decides and writes it.
+4. **Whether a spec is warranted.** Note in the Issue when complexity or risk justifies one;
+   `plus-ultra:implement-issue` decides and writes it.
 
 ## Proposal
 
-Classify the Issue as a Story or an Epic from its scope. An Epic may be refined, but
+Classify the Issue as a Story or an Epic. An Epic may be refined, but
 it is never ready to implement: finish by proposing the Stories it decomposes into and hand those
 to `plus-ultra:roadmap`. Only a Story, or an untyped Issue
 in an existing repository, may be marked ready for `plus-ultra:implement-issue`.
@@ -55,6 +56,8 @@ Propose a supported title, labels, milestone, or parent. Use this body:
 ### Out
 
 ## Acceptance Criteria
+
+## Your steps
 
 ## Dependencies
 

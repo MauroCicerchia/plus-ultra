@@ -32,7 +32,8 @@ is clean and committed.
 ## Check
 
 - **Acceptance criteria:** mark each met, partially met, or missing, with a one-line reason and a
-  `path:line`.
+  `path:line`. A criterion ending `(after your step N)` that the diff does everything it can for is
+  waiting on step N of the Issue's `## Your steps`, not missing.
 - **Correctness:** check named risks, errors, edge cases, boundaries, and contract mismatches.
 - **Tests:** require evidence for each criterion, behavioural assertions, and tests that would fail
   if the change were reverted.
