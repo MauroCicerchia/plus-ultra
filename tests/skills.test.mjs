@@ -1012,7 +1012,10 @@ function yourStepsSection(body) {
 
 // Reads a `## Your steps` section the way a program directing the work would,
 // per skills/conventions/references/issue-sections.md, and returns its steps
-// plus every way it breaks the format.
+// plus every way it breaks the format. A step whose first line ends with the exact
+// marker ` (after the merge)` is done after the pull request merges.
+const AFTER_THE_MERGE = " (after the merge)";
+
 function readYourSteps(section) {
   const steps = [];
   const errors = [];
@@ -1023,9 +1026,12 @@ function readYourSteps(section) {
     const step = line.match(/^(\d+)\. (\S.*\S|\S)$/);
     const label = line.match(/^ {3}- (How|Blocks|Done|Record): (\S.*\S|\S)$/);
     const action = line.match(/^ {5}(\d+)\. \S(?:.*\S)?$/);
+    const marked = step?.[2].endsWith(AFTER_THE_MERGE) ?? false;
+    const what = marked ? step[2].slice(0, -AFTER_THE_MERGE.length) : step?.[2];
+    if (/\(after the merge\)/i.test(marked ? what : line)) errors.push(`misplaced merge marker: ${line}`);
     if (step) {
       if (Number(step[1]) !== steps.length + 1) errors.push(`step ${step[1]} is out of order`);
-      steps.push({ what: step[2], labels: [] });
+      steps.push({ what, afterTheMerge: marked, labels: [] });
       last = "step";
     } else if (label && steps.length > 0) {
       const current = steps.at(-1);
@@ -1093,6 +1099,9 @@ An invited tester signs in with Google in the installed app.
    - How: on Preview, Share › Add to Home Screen, open the app from the home screen, tap "Continue with Google".
    - Done: you land on the home screen signed in, or you know it failed.
    - Record: whether the session stayed inside the installed app, in a comment on this Issue
+4. Set the same OAuth client on the main auth branch. (after the merge)
+   - How: run \`neonctl auth oauth set google --branch main --client-id <id> --client-secret <secret>\`.
+   - Done: "Continue with Google" on production opens Google's consent screen with the app's name.
 
 ## Dependencies
 
@@ -1137,6 +1146,8 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
     "`(after your step N)`",
     "`(after your steps N, M)`",
     "Nothing follows the marker, not even a period.",
+    "ends its first line with exactly ` (after the merge)`",
+    "Nothing follows it, not even a period, and no other line carries it.",
     "with no blank line inside the section",
     "indented three spaces",
     "indented five spaces",
@@ -1149,8 +1160,10 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   // A Story with human work: the steps read cleanly, and each criterion waits on a step that exists.
   const { steps, errors } = readYourSteps(yourStepsSection(STORY_WITH_HUMAN_STEPS));
   assert.deepEqual(errors, []);
-  assert.equal(steps.length, 3);
+  assert.equal(steps.length, 4);
   assert.equal(steps[2].Blocks, undefined, "a step that blocks nothing has no Blocks line");
+  assert.deepEqual(steps.map((step) => step.afterTheMerge), [false, false, false, true]);
+  assert.equal(steps[3].what, "Set the same OAuth client on the main auth branch.", "the marker is not part of what to do");
   const waits = criterionWaits(STORY_WITH_HUMAN_STEPS);
   assert.deepEqual(waits, [[1, 2], [3]]);
   for (const number of waits.flat()) assert.ok(number <= steps.length, `step ${number} must exist`);
@@ -1181,6 +1194,17 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   const marker = (text) => criterionWaits(STORY_WITH_HUMAN_STEPS.replace("(after your step 3)", text));
   assert.deepEqual(marker("(after your step 3)."), [[1, 2]], "nothing follows the marker");
   assert.deepEqual(marker("(after your steps 3)"), [[1, 2]], "one step uses `step`");
+  const merge = "branch. (after the merge)";
+  assert.notDeepEqual(broken(merge, "branch. (after the merge)."), [], "nothing follows the merge marker");
+  assert.notDeepEqual(broken(merge, "branch.(after the merge)"), [], "a space comes before the merge marker");
+  assert.notDeepEqual(broken(merge, "branch. (After the merge)"), [], "the merge marker is exact");
+  assert.notDeepEqual(broken(merge, "(after the merge) branch."), [], "the merge marker ends the first line");
+  assert.notDeepEqual(broken(merge, "branch. (after the merge) (after the merge)"), [], "a step carries the merge marker once");
+  assert.notDeepEqual(
+    broken("   - Done: \"Continue with Google\" on production", "   - Done: (after the merge) \"Continue with Google\" on production"),
+    [],
+    "only a step's first line carries the merge marker"
+  );
 
   // refine-issue writes it after the criteria; conventions points to the format; review reads the marker.
   const refineRaw = read("skills/refine-issue/SKILL.md");

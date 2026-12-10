@@ -118,7 +118,8 @@ the Epic's Intent, `DESIGN.md`, the journey, or you — and marks `Needs you` on
 settles, so whoever directs the work can tell what it may decide alone and what to bring you.
 Work only you can do — creating a client in a provider's console, setting a secret, trying it on a
 real phone — is listed apart under `Your steps`, each with how to do it, what it blocks, and what
-done looks like, so the acceptance criteria hold only what implementation and review can check.
+done looks like, marked `(after the merge)` when it must wait for the merge, so the acceptance
+criteria hold only what implementation and review can check.
 
 `docs/product.md` and `docs/charter.md` are optional. A repository without them works normally and
 never gains them implicitly.
