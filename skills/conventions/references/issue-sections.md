@@ -36,15 +36,16 @@ refuses, which screens its Stories may change without asking, and how much is de
   asking.
 - **Delegation** — `Delegated` or `Manual`:
   - `Delegated`: whoever directs the work may decide within the charter and this Intent without
-    asking, and still brings everything `Always ask` lists to the human. Integration stays with the
-    human. With no charter, this Intent alone bounds those decisions.
+    asking, and still brings everything `Always ask` lists to the human. `Delegated`
+    authorizes no agent to integrate. With no charter, this Intent alone bounds those decisions.
   - `Manual`: the human confirms each decision, as every workflow asks by default.
 
 `Purpose` and `Delegation` hold exactly one bullet. The default delegation is `Delegated` when
 `docs/charter.md` exists and `Manual` otherwise; the human may change it at approval.
 
-The Intent records a delegation; it never authorizes integration. `plus-ultra:integration-boundary`
-applies whatever the delegation says.
+The Intent records a delegation; it never authorizes integration. A person merges, or the code that
+person delegated merging to; an agent never merges on its own decision.
+`plus-ultra:integration-boundary` applies whatever the delegation says.
 
 ## Decisions
 

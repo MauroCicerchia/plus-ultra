@@ -28,9 +28,9 @@ machinery. Git history is the archive.
 
 ## Human integration boundary
 
-Plans, specs, Issues, and prior messages never authorize integration. Agents may prepare a feature
-branch, commit, push it, and open or update a pull request or stack, then report ready for review
-or integration and stop. They must not merge, enable auto-merge, push the default branch, publish
-releases, or create tags. Claude Code and Codex lifecycle hooks provide cooperative guardrails;
-Cursor receives the portable documentation-only policy. Use `plus-ultra:integration-boundary` for
-the complete portable policy.
+A person merges, or the code that person delegated merging to; an agent never merges on its own
+decision. Plans, specs, Issues, and prior messages never authorize integration. Agents may prepare
+a feature branch, commit, push it, and open or update a pull request or stack, then report ready
+for review or integration and stop. They must not merge, enable auto-merge, push the default
+branch, publish releases, or create tags. Use `plus-ultra:integration-boundary` for the complete
+portable policy.

@@ -46,6 +46,7 @@ branch only**, so the human can group it on GitHub. Never retarget it to the def
 
 ## Report
 
-Report both pull requests, bottom first, and say how they were stacked. Integration stays human:
-merge the design pull request first, then the implementation. After the design merges, retarget or
+Report both pull requests, bottom first, and say how they were stacked. A person merges, or
+the code that person delegated merging to; an agent never merges on its own decision. The design
+pull request merges first, then the implementation. After the design merges, retarget or
 rebase the implementation pull request only when the human asks.

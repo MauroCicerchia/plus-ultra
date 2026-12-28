@@ -1,7 +1,7 @@
 # plus-ultra
 
 A small harness for turning a product idea into GitHub Issues, and each Issue into a tested pull
-request that a human merges.
+request that is ready to merge.
 
 It does not reinvent a methodology. [Superpowers](https://github.com/obra/superpowers) supplies the
 reasoning loop — brainstorming, planning, TDD, systematic debugging, verification — and your coding
@@ -9,7 +9,7 @@ agent already knows how to write code. Plus Ultra adds the five steps around tha
 of guardrails derived from mistakes that actually happened.
 
 ```
-Idea → new-project → product → roadmap → refine-issue → implement-issue → reviewed PR → you merge
+Idea → new-project → product → roadmap → refine-issue → implement-issue → reviewed PR → merge
 ```
 
 ## The five capabilities
@@ -40,7 +40,8 @@ stay yours:
    choices, and what is deliberately left out, approved once before anything is initialized.
 4. **Material unresolved ambiguity** — product, UX, security, data, contract, or anything else
    externally observable that the agent cannot settle from context.
-5. **Final review and merge** — always manual.
+5. **Final review and merge** — yours. A person merges, or the code that person delegated merging
+   to; an agent never merges on its own decision.
 
 Everything else runs autonomously unless evidence forces an escalation. A normal Story has at most
 two checkpoints before the final PR review.
@@ -101,7 +102,7 @@ approve it. Then the repository is initialized, the approved direction is record
 with a short Intent you approve with the tree: its purpose, its non-goals, the screens its Stories
 may change without asking, and whether its work is `Delegated` — whoever directs it decides within
 the charter and the Intent, and still brings you what the charter says to always ask — or `Manual`.
-Merging stays with you either way.
+Neither value lets an agent merge.
 
 ### An existing repository
 
@@ -157,7 +158,7 @@ Verification before a commit is a skill instruction, not a hook: agents run the 
 the change, and CI catches what escapes.
 
 The rule the whole harness serves: **the agent finishes at a pull request that is ready for review;
-you merge it.**
+it never merges it.**
 
 ## Maintaining this repository
 
