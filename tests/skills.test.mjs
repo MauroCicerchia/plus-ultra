@@ -1224,6 +1224,7 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   );
   const review = read("skills/implement-issue/references/code-review.md").replace(/\s+/g, " ");
   assert.ok(review.includes("`(after your step N)`"));
+  assert.ok(review.includes("or with a checkable sub-item ending so"));
   assert.ok(review.includes("waiting on step N"));
 });
 
@@ -1295,6 +1296,8 @@ test("only top-level items count as acceptance criteria", () => {
     "It belongs to that criterion and never counts as another one.",
     "A criterion with checkable sub-items is met only when all of them are",
     "A checked criterion over an unchecked sub-item is not met.",
+    "write it on one line, however long, and never wrap it",
+    "No other form is a checkbox.",
   ]) {
     assert.ok(flat.includes(phrase), `the reference must say: ${phrase}`);
   }

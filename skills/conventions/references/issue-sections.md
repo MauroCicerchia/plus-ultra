@@ -7,6 +7,7 @@ otherwise. A subsection with no items stays empty. A section
 ends at the next `##` heading or at the end of the body.
 
 Each format below has its example in a `markdown` code block that starts with the section's heading.
+Line endings, `\n` or `\r\n`, and spaces at the end of a line mean nothing.
 
 ## Intent
 
@@ -121,9 +122,9 @@ A step that can only be done after the pull request merges ends its first line w
 ` (after the merge)`. Nothing follows it, not even a period, and no other line carries it.
 
 Acceptance criteria hold only observable outcomes; the human's work is a step, never a criterion. A
-criterion that can only be proven after a step ends with `(after your step N)` for one step, or
-`(after your steps N, M)` for several, where each number is a step in this section. Nothing follows
-the marker, not even a period.
+criterion, or a checkable sub-item of one, that can only be proven after a step ends with
+`(after your step N)` for one step, or `(after your steps N, M)` for several, where each number is a
+step in this section. Nothing follows the marker, not even a period.
 
 ## Acceptance Criteria
 
@@ -140,17 +141,19 @@ What must be true for the Issue to be done, one observable outcome per criterion
 ```
 
 - **A criterion is a top-level item:** a line that starts, with no indentation, with `- [ ] `, or
-  with `- [x] ` once it is met. Its text is the rest of that line. The criteria are counted and
-  numbered from 1 in the order they appear; the example has two.
+  with `- [x] ` once it is met. Its text is the rest of that line: write it on one line, however
+  long, and never wrap it. The criteria are counted and numbered from 1 in the order they appear;
+  the example has two.
 - **Anything indented under a criterion is its detail,** at any depth. It belongs to that criterion
   and never counts as another one. Indent it at least two spaces.
-- **A detail item with its own checkbox is a checkable sub-item.** A criterion with checkable
-  sub-items is met only when all of them are: its own box and every box under it are checked. A
-  checked criterion over an unchecked sub-item is not met.
+- **An indented `- [ ] ` or `- [x] ` item is a checkable sub-item,** also written on one line. No
+  other form is a checkbox. A criterion with checkable sub-items is met only when all of them are:
+  its own box and every box under it are checked. A checked criterion over an unchecked sub-item is
+  not met.
 - **A `(after your step N)` marker,** defined in `Your steps`, ends the line of a criterion or of a
   checkable sub-item. A criterion waits on every step that its own line or its sub-items name.
 
-Blank lines mean nothing here.
+Blank lines mean nothing here, and the section holds nothing else.
 
 ## Design
 
