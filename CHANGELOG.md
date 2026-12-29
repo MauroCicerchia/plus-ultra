@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.5.0...v2.6.0) (2026-12-29)
+
+
+### Features
+
+* **conventions:** define the Design and Acceptance Criteria formats ([#143](https://github.com/MauroCicerchia/plus-ultra/issues/143)) ([e916fa6](https://github.com/MauroCicerchia/plus-ultra/commit/e916fa66fc573e5abf7479978fcdc403d7d7de29))
+* **integration-boundary:** state one rule for who may merge ([#140](https://github.com/MauroCicerchia/plus-ultra/issues/140)) ([2a84897](https://github.com/MauroCicerchia/plus-ultra/commit/2a84897f1b7863e81c8425abebbc91aa5137c2a1))
+
 ## [2.5.0](https://github.com/MauroCicerchia/plus-ultra/compare/v2.4.0...v2.5.0) (2026-12-10)
 
 
