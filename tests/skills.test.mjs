@@ -921,7 +921,7 @@ test("each Epic records a code-readable Intent that the roadmap approval covers"
   assert.ok(
     flat.includes(
       "`Delegated`: whoever directs the work may decide within the charter and this Intent without " +
-        "asking, and still brings everything `Always ask` lists to the human. Integration stays with the human."
+        "asking, and still brings everything `Always ask` lists to the human. `Delegated` authorizes no agent to integrate."
     )
   );
   assert.ok(flat.includes("`Manual`:"));
@@ -1378,6 +1378,33 @@ test("transient artifacts stay local and durable ones are named", () => {
   assert.match(read("skills/implement-issue/SKILL.md"), /Keep plans in `\.context\/`, which is local and never committed/);
 });
 
+// The merge rule is one sentence, stated word for word wherever Plus Ultra says who may merge.
+const MERGE_RULE =
+  "A person merges, or the code that person delegated merging to; an agent never merges on its own decision.";
+
+test("every text that says who may merge states the same rule", () => {
+  for (const path of [
+    "README.md",
+    "AGENTS.md",
+    "skills/integration-boundary/SKILL.md",
+    "skills/conventions/references/issue-sections.md",
+    "skills/implement-issue/references/stacking.md",
+  ]) {
+    const flat = read(path).replace(/\*\*/g, "").replace(/\s+/g, " ");
+    assert.ok(flat.includes(MERGE_RULE), `${path} must state the merge rule`);
+    assert.doesNotMatch(flat, /always manual|a human merges|(?:integration|merging) stays (?:human|with)/i, path);
+  }
+
+  // Delegating to code opens no door for agents: not by running that code, and not through an Issue.
+  const boundary = read("skills/integration-boundary/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(boundary.includes("An agent that runs or triggers a merge is still an agent merging"));
+  assert.ok(boundary.includes("and is never an agent. An agent following this skill does not merge, even when asked to"));
+  assert.ok(boundary.includes("Publication stays manual, performed by a person."));
+  assert.ok(boundary.includes("plans, specs, issues, and earlier messages never authorize integration"));
+  const readme = read("README.md").replace(/\s+/g, " ");
+  assert.ok(readme.includes("Neither value lets an agent merge."));
+});
+
 test("the human integration boundary survives unchanged", () => {
   const boundary = read("skills/integration-boundary/SKILL.md");
   assert.match(boundary, /End autonomous implementation at \*\*ready for integration\*\* and stop\./);
@@ -1760,7 +1787,7 @@ test("the documented workflow matches the five capabilities", () => {
     assert.match(readme, new RegExp(`plus-ultra:${capability}`), `README must document ${capability}`);
   }
   assert.match(readme, /Idea → new-project → product → roadmap → refine-issue → implement-issue/);
-  assert.match(readme, /you merge/i);
+  assert.match(readme, /reviewed PR → merge$/m);
 
   // Install and update instructions the release test also depends on.
   assert.match(readme, /codex plugin marketplace add maurocicerchia\/plus-ultra --ref main/);
@@ -1793,8 +1820,8 @@ test("implementation stacks on an open design pull request", () => {
   assert.match(stacking, /stacked by base branch only/);
   // The template body survives: no auto-generated submit, no local stack state.
   assert.match(stacking, /Do not use `gh stack submit`/);
-  // Integration stays human, bottom of the stack first.
-  assert.match(stacking, /merge the design pull request first/);
+  // Never an agent's merge, and bottom of the stack first.
+  assert.match(stacking, /The design pull request merges first/);
   assert.doesNotMatch(stacking, /gh stack merge/);
 
   // Refinement names the design pull request so detection is mechanical.
