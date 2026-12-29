@@ -8,6 +8,9 @@ reasoning loop — brainstorming, planning, TDD, systematic debugging, verificat
 agent already knows how to write code. Plus Ultra adds the five steps around that, and a small set
 of guardrails derived from mistakes that actually happened.
 
+The [product brief](docs/product.md) says who it is for, what problem it solves, and what it leaves
+out.
+
 ```
 Idea → new-project → product → roadmap → refine-issue → implement-issue → reviewed PR → merge
 ```

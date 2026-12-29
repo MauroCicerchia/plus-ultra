@@ -1395,6 +1395,9 @@ test("every text that says who may merge states the same rule", () => {
     assert.doesNotMatch(flat, /always manual|a human merges|(?:integration|merging) stays (?:human|with)/i, path);
   }
 
+  // The charter's Rules format puts the source where the sentence would end.
+  assert.ok(read("docs/charter.md").includes(`- ${MERGE_RULE.slice(0, -1)} (from #137)\n`));
+
   // Delegating to code opens no door for agents: not by running that code, and not through an Issue.
   const boundary = read("skills/integration-boundary/SKILL.md").replace(/\s+/g, " ");
   assert.ok(boundary.includes("An agent that runs or triggers a merge is still an agent merging"));
