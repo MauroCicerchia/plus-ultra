@@ -321,7 +321,8 @@ test("an approved design becomes durable before implementation depends on it", (
 
   // A temporary marker is allowed until the real reference exists.
   assert.match(design, /`Approved design pending durable Git reference\.`/);
-  assert.match(design, /until the real path replaces it/);
+  assert.match(design, /until the real reference replaces it/);
+  assert.match(design, /`Approved reference: <path>` is the first line of `## Design`/);
 
   const refine = read("skills/refine-issue/SKILL.md").replace(/\s+/g, " ");
   assert.ok(
@@ -1223,7 +1224,129 @@ test("a refined Story lists the human's steps apart from its acceptance criteria
   );
   const review = read("skills/implement-issue/references/code-review.md").replace(/\s+/g, " ");
   assert.ok(review.includes("`(after your step N)`"));
+  assert.ok(review.includes("or with a checkable sub-item ending so"));
   assert.ok(review.includes("waiting on step N"));
+});
+
+// Every example of one section in issue-sections.md: the `markdown` blocks that start with its heading.
+function formatExamples(heading) {
+  return [...read("skills/conventions/references/issue-sections.md").matchAll(/```markdown\n([\s\S]*?)```/g)]
+    .map((match) => match[1])
+    .filter((block) => block.startsWith(`## ${heading}\n`));
+}
+
+function sectionLines(body, heading) {
+  const lines = body.split("\n");
+  const start = lines.indexOf(`## ${heading}`);
+  if (start < 0) return [];
+  const end = lines.findIndex((line, index) => index > start && line.startsWith("## "));
+  return lines.slice(start + 1, end < 0 ? undefined : end);
+}
+
+// Reads `## Acceptance Criteria` the way a program would, per issue-sections.md.
+function readCriteria(body) {
+  const criteria = [];
+  for (const line of sectionLines(body, "Acceptance Criteria")) {
+    const criterion = line.match(/^- \[([ x])\] (\S.*)$/);
+    if (criterion) {
+      criteria.push({ text: criterion[2], met: criterion[1] === "x", detail: [] });
+    } else if (/^ {2,}\S/.test(line) && criteria.length > 0) {
+      const current = criteria.at(-1);
+      current.detail.push(line.trim());
+      if (/^- \[ \] /.test(line.trim())) current.met = false;
+    } else {
+      assert.equal(line.trim(), "", `unexpected line: ${line}`);
+    }
+  }
+  return criteria;
+}
+
+// Reads the first line of `## Design` the way a program would; null when no design is settled.
+function readDesign(body) {
+  const first = sectionLines(body, "Design").find((line) => line.trim() !== "");
+  if (first === "No significant UI") return { needed: false };
+  const reference = first?.match(/^Approved reference: (\S.*)$/);
+  return reference ? { needed: true, reference: reference[1] } : null;
+}
+
+test("only top-level items count as acceptance criteria", () => {
+  const examples = formatExamples("Acceptance Criteria");
+  assert.equal(examples.length, 1);
+  const [example] = examples;
+  const criteria = readCriteria(example);
+  assert.deepEqual(
+    criteria.map(({ text, detail }) => [text, detail.length]),
+    [
+      ["The plant list shows the plant that needs water soonest first.", 1],
+      ["A reminder arrives on the day a plant needs water.", 2],
+    ]
+  );
+  assert.deepEqual(criterionWaits(example), [[1]], "a checkable sub-item can wait on a step");
+
+  // Met only when its own box and every checkable sub-item's box are checked.
+  const met = (body) => readCriteria(body).map((criterion) => criterion.met);
+  assert.deepEqual(met(example), [false, false]);
+  assert.deepEqual(met(example.replace(/^- \[ \]/gm, "- [x]")), [true, false]);
+  assert.deepEqual(met(example.replace(/^ {2}- \[ \]/gm, "  - [x]")), [false, false]);
+  assert.deepEqual(met(example.replaceAll("[ ]", "[x]")), [true, true]);
+
+  const flat = read("skills/conventions/references/issue-sections.md").replace(/\s+/g, " ");
+  for (const phrase of [
+    "**A criterion is a top-level item:**",
+    "It belongs to that criterion and never counts as another one.",
+    "A criterion with checkable sub-items is met only when all of them are",
+    "A checked criterion over an unchecked sub-item is not met.",
+    "write it on one line, however long, and never wrap it",
+    "No other form is a checkbox.",
+  ]) {
+    assert.ok(flat.includes(phrase), `the reference must say: ${phrase}`);
+  }
+});
+
+test("the first line of Design says whether a design is approved", () => {
+  assert.deepEqual(formatExamples("Design").map(readDesign), [
+    { needed: false },
+    { needed: true, reference: "designs/42-plant-list.html" },
+  ]);
+  for (const line of [
+    "No significant UI.",
+    "No significant UI change",
+    "Not approved yet",
+    "Needs approved reference",
+    "Approved reference:",
+    "",
+  ]) {
+    assert.equal(readDesign(`## Design\n\n${line}\n\n## Decisions\n`), null, `not settled: ${line}`);
+  }
+  assert.equal(readDesign("## Goal\n\nNo significant UI\n"), null);
+
+  // refine-issue's template offers exactly the two valid first lines, and points to the formats.
+  const refine = read("skills/refine-issue/SKILL.md");
+  const template = refine.match(/```markdown\n([\s\S]*?)```/)[1];
+  const [instruction, ...rest] = sectionLines(template, "Design").filter(Boolean);
+  assert.deepEqual(rest, []);
+  assert.match(instruction, /^\[First line: /);
+  const offered = [...instruction.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(offered, ["No significant UI", "Approved reference: <path or link>"]);
+  for (const line of offered) assert.ok(readDesign(`## Design\n${line}\n`), `a valid first line: ${line}`);
+  assert.equal(readCriteria(template).length, 1, "the template shows a criterion in its format");
+  assert.ok(refine.replace(/\s+/g, " ").includes("Use this body, per `issue-sections.md`:"));
+  assert.match(
+    read("skills/conventions/SKILL.md"),
+    /`## Acceptance Criteria`, `## Design`[^|]* in Issue bodies, per \[`issue-sections\.md`\]/
+  );
+});
+
+test("the version says when an Issue format may have broken", () => {
+  const reference = read("skills/conventions/references/issue-sections.md").replace(/\s+/g, " ");
+  assert.ok(reference.includes("Changing or removing a format is a major version."));
+  assert.ok(reference.includes("Adding a format is a minor version."));
+  const guide = read("docs/maintainer-guide.md").replace(/\s+/g, " ");
+  assert.ok(guide.includes("changing or removing a format is a major version"));
+  assert.ok(guide.includes("adding one is a minor version"));
+  for (const heading of ["Intent", "Decisions", "Your steps", "Acceptance Criteria", "Design"]) {
+    assert.ok(formatExamples(heading).length > 0, `${heading} needs an example a program can read`);
+  }
 });
 
 // The body implement-issue writes from assets/pr-body.md for an Issue: the template's
