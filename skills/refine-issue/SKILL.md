@@ -18,9 +18,8 @@ write.
    settles, `Needs you`, with a recommendation. Never ask what the repository answers, or about
    reversible implementation details.
 2. **Acceptance criteria.** Only observable outcomes a reviewer can check. Human-only work goes
-   in `## Your steps` per `issue-sections.md`; a criterion waiting on it ends
-   `(after your step N)`.
-3. **Design checkpoint.** Decide whether the Story involves significant visual or interaction
+   in `## Your steps`; a criterion waiting on it ends `(after your step N)`.
+3. **Design checkpoint.** Decide whether the Story needs significant visual or interaction
    decisions. If there is no significant UI, say so, move on, and read no design context at all.
    If there is, read root `DESIGN.md` when it exists — the approved product-level visual
    direction — and produce one concrete proposal consistent with that direction. The preferred
@@ -40,11 +39,12 @@ write.
 ## Proposal
 
 Classify the Issue as a Story or an Epic. An Epic may be refined, but
-it is never ready to implement: finish by proposing its Stories and hand them
+it is never ready to implement: propose its Stories and hand them
 to `plus-ultra:roadmap`. Only a Story, or an untyped Issue
 in an existing repository, may be marked ready for `plus-ultra:implement-issue`.
 
-Propose a supported title, labels, milestone, or parent. Use this body:
+Propose a supported title, labels, milestone, or parent. Use this body, per
+`issue-sections.md`:
 
 ```markdown
 ## Context
@@ -56,13 +56,14 @@ Propose a supported title, labels, milestone, or parent. Use this body:
 ### Out
 
 ## Acceptance Criteria
+- [ ] [Outcome]
 
 ## Your steps
 
 ## Dependencies
 
 ## Design
-[Approved direction and its reference, or "No significant UI".]
+[First line: "No significant UI" or "Approved reference: <path or link>".]
 
 ## Decisions
 

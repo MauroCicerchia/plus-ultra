@@ -14,8 +14,9 @@ Seven skills ship: five user-facing capabilities (`new-project`, `product`, `roa
 from the templates in `skills/product/assets/`; the charter keeps a fixed section order and one
 bullet per item so code can read it, and every skill that reads the brief reads the charter too.
 Issue sections that code reads, such as the `## Intent` that `roadmap` writes at the end of each
-Epic, the `## Decisions` in which `refine-issue` names the source settling each decision, and the
-`## Your steps` in which it lists the work only the human can do, are specified once in
+Epic, the `## Decisions` in which `refine-issue` names the source settling each decision, the
+`## Your steps` in which it lists the work only the human can do, and the `## Acceptance Criteria`
+and `## Design` it settles, are specified once in
 `skills/conventions/references/issue-sections.md`; `refine-issue` keeps an Epic's Intent when it
 rewrites the body. Neither the Intent nor a recorded decision authorizes
 integration.
@@ -108,8 +109,13 @@ exists.
 
 Release Please owns `version.txt`, `.release-please-manifest.json`, `CHANGELOG.md`, and the version
 field of the three plugin manifests. Never hand-edit those; commit a Conventional Commit and let the
-release workflow open the release pull request. To force a specific version, add a
-`Release-As: <version>` footer to the commit.
+release workflow open the release pull request.
+
+The formats in `skills/conventions/references/issue-sections.md` follow its compatibility rule:
+changing or removing a format is a major version, so its commit is breaking (`feat!:` with a
+`BREAKING CHANGE:` footer); adding one is a minor version (`feat:`).
+
+To force a specific version, add a `Release-As: <version>` footer to the commit.
 
 ## Integration policy
 
